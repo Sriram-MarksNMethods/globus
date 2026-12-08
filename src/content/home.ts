@@ -32,7 +32,7 @@ export const nav = {
 
 export const intro: IntroContent = {
   heading: ["Crafting skylines", "building futures"], // Globus tagline from the live site
-  label: ["Villas, residences", "& townships", "Hyderabad"], // DRAFT
+  label: ["Villas, residences & townships in\u00a0Hyderabad"], // \u00a0: "in Hyderabad" never splits across lines. Approved 2026-12-08.
 };
 
 // "A legacy of landmarks": the photo that grows to full width.

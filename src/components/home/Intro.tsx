@@ -21,18 +21,14 @@ export function Intro({ content: intro }: { content: IntroContent }) {
       <div className="sticky top-0 h-svh overflow-hidden bg-[#e2e2e2]">
         <LoopVideo name="/brand/hero-towers" eager className="size-full" />
 
-        <h1 className="text-h1 absolute inset-x-5 top-1/2 flex -translate-y-1/2 flex-col items-center text-center">
-          <span>{intro.heading[0]}</span>
-          <span>{intro.heading[1]}</span>
-        </h1>
-
-        <p className="text-h2 absolute top-[calc(50%+100px)] inset-x-5 flex flex-wrap justify-center gap-x-[0.3em] text-center text-ink/60 md:top-[calc(50%+110px)]">
-          {intro.label.map((line) => (
-            <span key={line} className="whitespace-nowrap">
-              {line}
-            </span>
-          ))}
-        </p>
+        {/* Headline in capitals, with the one-line label under it, centred on the screen together */}
+        <div className="absolute inset-x-5 top-1/2 flex -translate-y-1/2 flex-col items-center gap-5 text-center md:gap-6">
+          <h1 className="flex flex-col items-center text-[30px] leading-[34px] font-normal tracking-[-0.01em] uppercase sm:text-[44px] sm:leading-[48px] lg:text-[calc(52/1440*100vw)] lg:leading-[1.05]">
+            <span>{intro.heading[0]}</span>
+            <span>{intro.heading[1]}</span>
+          </h1>
+          <p className="text-h2 text-balance text-ink/60">{intro.label.join(" ")}</p>
+        </div>
 
         <a
           href="#landmarks"
