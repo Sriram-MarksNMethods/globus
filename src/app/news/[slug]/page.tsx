@@ -3,6 +3,7 @@ import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { news } from "@/content/pages";
+import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,7 +26,7 @@ export default async function NewsPostPage({ params }: Props) {
 
   return (
     <main className="bg-white">
-      <article className="pt-[90px] pb-[80px] md:pt-[160px]">
+      <article className="pt-[90px] pb-[80px] md:pt-[140px]">
         <div className="grid grid-cols-1 gap-5 px-5 md:grid-cols-12">
           <p className="text-small text-grey md:col-span-3">
             <Link href="/news" className="text-black hover:text-grey">
@@ -41,7 +42,7 @@ export default async function NewsPostPage({ params }: Props) {
           <ParallaxImage src={post.cover.src} alt={post.cover.alt} priority sizes="100vw" className="object-cover" />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[120px] md:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[60px] md:grid-cols-12">
           <div className="flex flex-col gap-10 md:col-span-6 md:col-start-5">
             {post.body.map((part) => (
               <section key={part.heading}>
@@ -56,7 +57,8 @@ export default async function NewsPostPage({ params }: Props) {
           </div>
         </div>
       </article>
-      <Footer breadcrumb="News and insights" />
+      <ContactSection />
+      <Footer />
     </main>
   );
 }

@@ -21,12 +21,9 @@ export function People({ content: people }: { content: PeopleContent }) {
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/40 to-transparent" />
 
-      <div className="absolute inset-x-5 bottom-5 flex flex-col gap-3 md:flex-row md:items-end">
-        <p className="text-small md:w-[calc(2*(100vw-260px)/12+40px)] md:shrink-0">{people.label}</p>
-        <h2 className="text-h1 flex-1 md:flex md:flex-row md:justify-between">
-          <span>{people.heading[0]} </span>
-          <span>{people.heading[1]}</span>
-        </h2>
+      <div className="absolute inset-x-5 bottom-5 flex flex-col items-center gap-3 text-center">
+        <p className="text-body md:text-h2">{people.label}</p>
+        <h2 className="text-h1">{people.heading.join(" ")}</h2>
       </div>
     </section>
   );

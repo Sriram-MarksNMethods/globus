@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { Menu } from "./Menu";
 
 /*
-  Fixed header: menu button on the left, main CTA on the right.
+  Fixed header. Tablets and desktops: menu button on the left, logo, main CTA on the right.
+  Phones: logo on the left, menu button on the right (no CTA).
   It turns white-on-black while a section marked data-theme="dark" sits under it.
   Phones and portrait tablets: it slides away while scrolling down and comes back on a solid bar
   (white, or black over dark sections) when scrolling up, so it never sits on top of the content.
@@ -64,6 +65,7 @@ export function Header() {
   }, [menuOpen, lenis]);
 
   // Phones: hide while scrolling down, show again (on a solid bar) when scrolling up.
+  // Tablets and desktops: only the logo does this (the buttons stay put).
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
   useEffect(() => {
@@ -71,13 +73,18 @@ export function Header() {
     function onScroll() {
       const y = window.scrollY;
       if (Math.abs(y - lastY) < 8) return; // ignore tiny jitters
-      setHidden(y > lastY && y > 80);
+      // While the homepage opening is still flying its logo into the header, keep the spot still.
+      const introDone = document.documentElement.dataset.intro === "done";
+      setHidden(introDone && y > lastY && y > 80);
       setSolid(y > 80);
       lastY = y;
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The thank-you page is a plain page with no header.
+  if (pathname === "/thank-you") return null;
 
   const dark = onDark && !menuOpen;
   const bar = solid && !menuOpen ? (dark ? "max-md:bg-black" : "max-md:bg-white") : "";
@@ -89,7 +96,7 @@ export function Header() {
           hidden && !menuOpen ? "max-md:-translate-y-full" : ""
         }`}
       >
-        <div className="pointer-events-auto flex gap-[10px]">
+        <div className="pointer-events-auto flex gap-[10px] max-md:ml-auto">
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -103,7 +110,12 @@ export function Header() {
         </div>
 
         {/* Globus logo: dark on light sections, white on dark ones */}
-        <Link href="/" aria-label="Globus Developers, home" className="pointer-events-auto absolute top-[14px] left-[108px] md:top-[4px] md:left-[calc(2*20px+2*(100vw-220px)/12)]">
+        <Link href="/" onClick={() => setMenuOpen(false)}
+          aria-label="Globus Developers, home"
+          className={`pointer-events-auto absolute top-[14px] left-5 transition-[translate,opacity] duration-500 ease-[cubic-bezier(0.25,0.74,0.22,0.99)] md:top-[4px] md:left-[calc(2*20px+2*(100vw-220px)/12)] ${
+            hidden && !menuOpen ? "md:-translate-y-[130%] md:opacity-0" : ""
+          }`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={dark ? "/brand/globus-logo-light.svg" : "/brand/globus-logo-dark.svg"}
@@ -116,7 +128,7 @@ export function Header() {
           />
         </Link>
 
-        <Button href="/contact" label={nav.cta} size="md" onDark={dark} className="pointer-events-auto hidden w-[190px] md:flex" />
+        <Button href="/contact" onClick={() => setMenuOpen(false)} label={nav.cta} size="md" onDark={dark} className="pointer-events-auto hidden w-[190px] md:flex" />
       </header>
 
       <Menu open={menuOpen} onClose={() => setMenuOpen(false)} />

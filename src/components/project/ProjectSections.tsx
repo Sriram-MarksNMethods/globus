@@ -1,10 +1,7 @@
-import Image from "next/image";
 import { ParallaxImage } from "@/components/ui/ParallaxImage";
 import Link from "next/link";
 import type { FullProject } from "@/content/projects";
 import { fullProjects } from "@/content/projects";
-import { contact, office } from "@/content/company";
-import { Consent, Field, LeadForm } from "@/components/forms/LeadForm";
 import { Button, PlusIcon } from "@/components/ui/Button";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 
@@ -13,7 +10,7 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
   A project page is a buyer's page: facts, homes, plans, location and an enquiry form.
   It deliberately looks different from the homepage (no pinned scroll scenes) and
   costs little to scroll: plain images and CSS, the only moving parts are the
-  gallery slider (Gallery.tsx) and the plan switcher (PlanViewer.tsx).
+  3D photo carousel (Gallery.tsx) and the plan switcher (PlanViewer.tsx).
 */
 
 type Props = { project: FullProject };
@@ -27,13 +24,6 @@ export function ProjectHero({ project }: Props) {
       <ParallaxImage src={tower.image.src} alt={tower.image.alt} priority sizes="100vw" quality={90} className="object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
 
-      <nav aria-label="Breadcrumb" className="text-small absolute top-[80px] left-5 flex gap-2 text-white/60">
-        <Link href="/projects" className="hover:text-white">
-          Projects
-        </Link>
-        <span>/</span>
-        <span className="text-white">{project.name}</span>
-      </nav>
 
       <div className="absolute inset-x-5 bottom-5 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end md:gap-5">
         <div className="md:col-span-8">
@@ -64,13 +54,13 @@ export function ProjectHero({ project }: Props) {
 }
 
 /* ------------------------------------------------------------------ Facts */
-/* The key numbers in a row of cells divided by hairlines. */
+/* The key numbers in a row of centred cells under a hairline. */
 export function KeyFacts({ project }: Props) {
   return (
     <section className="bg-white px-5 pt-5">
-      <dl className="grid grid-cols-2 border-t border-black/10 md:grid-cols-5">
+      <dl className="grid grid-cols-2 border-t border-black/10 md:flex">
         {project.facts.map((fact) => (
-          <div key={fact.label} className="border-b border-black/10 py-5 pr-5 md:border-b-0">
+          <div key={fact.label} className="border-b border-black/10 px-2 py-5 text-center md:flex-1 md:border-b-0">
             <dd className="text-h2">{fact.value}</dd>
             <dt className="text-small mt-2 text-grey">{fact.label}</dt>
           </div>
@@ -85,7 +75,7 @@ export function KeyFacts({ project }: Props) {
 export function Overview({ project }: Props) {
   const { tower } = project.sections;
   return (
-    <section className="bg-white pt-[60px] md:pt-[200px]">
+    <section className="bg-white pt-[40px] md:pt-[60px]">
       <SplitHeading parts={tower.heading} />
 
       <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[80px] md:grid-cols-12">
@@ -93,7 +83,7 @@ export function Overview({ project }: Props) {
         <p className="text-copy text-[#555] md:text-grey md:col-span-4 md:col-start-9">{tower.intro}</p>
       </div>
 
-      <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:mt-[120px] md:grid-cols-12">
+      <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:mt-[60px] md:grid-cols-12">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] md:col-span-7">
           <ParallaxImage src={tower.images[0].src} alt={tower.images[0].alt} sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
         </div>
@@ -110,8 +100,8 @@ export function Overview({ project }: Props) {
 export function Highlights({ project }: Props) {
   const { format } = project.sections;
   return (
-    <section className="bg-white pt-[60px] md:pt-[200px]">
-      <h2 className="text-h1 px-5 md:max-w-[60vw]">{format.heading.join(" ")}</h2>
+    <section className="bg-white pt-[60px] md:pt-[100px]">
+      <h2 className="text-h1 px-5 text-center">{format.heading.join(" ")}</h2>
 
       <div className="relative mt-10 aspect-[4/3] w-full md:mt-[60px] md:aspect-[1440/720]">
         <ParallaxImage src={format.image.src} alt={format.image.alt} sizes="100vw" className="object-cover" />
@@ -135,11 +125,11 @@ export function Highlights({ project }: Props) {
 export function Amenities({ project }: Props) {
   const { crown, people } = project.sections;
   return (
-    <section data-theme="dark" className="mt-[60px] bg-black pt-5 pb-[60px] text-white md:mt-[200px] md:pb-[200px]">
+    <section data-theme="dark" className="mt-[60px] bg-black pt-5 pb-[60px] text-white md:mt-[60px] md:pb-[100px]">
       <p className="text-small px-5 text-grey">{people.label}</p>
       <SplitHeading parts={people.heading} className="mt-3" />
 
-      <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:mt-[120px] md:grid-cols-12">
+      <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:mt-[60px] md:grid-cols-12">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] md:col-span-8">
           <ParallaxImage src={crown.background.src} alt={crown.background.alt} sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
         </div>
@@ -162,10 +152,10 @@ export function Amenities({ project }: Props) {
 export function ProjectLocation({ project }: Props) {
   const { location } = project.sections;
   return (
-    <section id="location" data-theme="dark" className="bg-black pt-5 pb-[60px] text-white md:pb-[200px]">
+    <section id="location" data-theme="dark" className="bg-black pt-5 pb-[60px] text-white md:pb-[100px]">
       <SplitHeading parts={location.heading} />
 
-      <div className="mt-[60px] grid grid-cols-1 gap-10 px-5 md:mt-[120px] md:grid-cols-12 md:gap-5">
+      <div className="mt-[60px] grid grid-cols-1 gap-10 px-5 md:mt-[60px] md:grid-cols-12 md:gap-5">
         <div className="md:col-span-5">
           <p className="text-h2">{location.lead}</p>
           <ul className="mt-10">
@@ -181,57 +171,17 @@ export function ProjectLocation({ project }: Props) {
           <p className="text-copy mt-5 text-white/70 md:text-grey">{location.mapText}</p>
         </div>
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] md:col-span-7 md:aspect-auto md:min-h-[560px]">
-          <Image
-            src={location.map.src}
-            alt={location.map.alt}
-            fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            className="object-cover opacity-60 [filter:grayscale(1)_invert(1)_contrast(1.4)_brightness(0.55)]"
-          />
-          <span className="text-h2 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[5px] border border-white px-3 py-1">
-            {location.project}
-          </span>
-          <Button href={location.mapsUrl} label={location.mapButton} variant="light" onDark className="absolute right-5 bottom-5 w-[217px]" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Enquire */
-/* Headline and phone on the left, the enquiry form (this project already picked) on the right. */
-export function Enquire({ project }: Props) {
-  return (
-    <section id="enquire" className="bg-white pt-[60px] pb-[80px] md:pt-[200px]">
-      <div className="grid grid-cols-1 gap-10 px-5 md:grid-cols-12 md:gap-5">
-        <div className="flex flex-col gap-5 md:col-span-5">
-          <h2 className="text-h1">
-            Enquire about
-            <br />
-            {project.name}
-          </h2>
-          <p className="text-copy text-[#555] md:text-grey">{contact.intro}</p>
-          <div className="flex flex-col gap-1 md:mt-auto">
-            {office.phones.map((phone) => (
-              <a key={phone.href} href={phone.href} className="text-h2 hover:text-grey">
-                {phone.label}
-              </a>
-            ))}
-            <a href={`mailto:${office.email}`} className="text-body mt-2 text-grey hover:text-black">
-              {office.email}
-            </a>
+        <div className="flex flex-col gap-5 md:col-span-7">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] bg-[#111] md:aspect-auto md:min-h-[560px] md:flex-1">
+            <iframe
+              title={`Map showing ${location.project}`}
+              src={`https://maps.google.com/maps?q=${location.coords.lat},${location.coords.lng}&t=k&z=17&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 size-full border-0"
+            />
           </div>
-        </div>
-
-        <div className="rounded-[5px] bg-soft p-5 md:col-span-7 md:p-10">
-          <LeadForm form="contact" submitLabel="Submit enquiry">
-            <input type="hidden" name="project" value={project.name} />
-            <Field name="name" label="Full name" autoComplete="name" />
-            <Field name="phone" label="Mobile number" type="tel" autoComplete="tel" />
-            <Field name="email" label="Email" type="email" autoComplete="email" wide />
-            <Consent text={contact.consent} />
-          </LeadForm>
+          <Button href={location.mapsUrl} label={location.mapButton} variant="light" onDark className="w-[217px]" />
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 /*
-  Words and images for the inner pages: About, Location, Construction progress, News.
+  Words and images for the inner pages: About, News.
   Copy comes from globusdevelopers.com unless marked DRAFT.
 */
 
@@ -35,71 +35,6 @@ export const about = {
       "Rooted in a relentless pursuit of excellence, our ethos is to merge visionary design with meticulous craftsmanship, creating spaces that are not just built, but thoughtfully brought to life.",
     ],
   },
-  numbers: [
-    { value: "04", label: ["Ongoing", "landmarks"], note: "Altus, Treasor, Neo and Floresta" },
-    { value: "02", label: ["Upcoming", "addresses"], note: "Westlyn and Tukkuguda" },
-    { value: "58+", label: ["Floors at", "Neo"], note: "Neopolis, Kokapet" },
-  ],
-};
-
-// ---------------------------------------------------------------- Location
-export const locationPage = {
-  hero: { src: "/location/hyderabad-bridge.webp", alt: "Aerial view of a Hyderabad lake and cable bridge" },
-  heading: ["Hyderabad’s", "growth corridors"], // DRAFT
-  label: ["West", "Hyderabad"],
-  intro: "Globus homes sit along the city’s western growth corridor, in Kondapur, Kokapet and Kollur, minutes from the Financial District, Gachibowli and the Outer Ring Road.", // DRAFT
-  timesHeading: ["Travel", "times"],
-  // One entry per area. Picking one moves the map to its projects (pins: slugs in src/content/locationMap.ts)
-  // and shows its travel times on the card.
-  areas: [
-    {
-      name: "Kokapet",
-      projects: "Neo · Treasor",
-      pins: ["neo", "treasor"],
-      times: [
-        { value: "5", unit: "min", place: "ORR exit, Kokapet" },
-        { value: "10", unit: "min", place: "Financial District" },
-        { value: "10", unit: "min", place: "Gachibowli" },
-        { value: "15", unit: "min", place: "HITEC City" },
-      ],
-    },
-    {
-      name: "Kondapur",
-      projects: "Altus",
-      pins: ["altus"],
-      times: [
-        { value: "0.6", unit: "km", place: "CHIREC School" },
-        { value: "4.7", unit: "km", place: "DLF Cybercity" },
-        { value: "5.5", unit: "km", place: "KIMS Hospitals" },
-        { value: "7.3", unit: "km", place: "Raidurg Metro" },
-      ],
-    },
-    {
-      name: "Kollur",
-      projects: "Floresta",
-      pins: ["floresta"],
-      times: [
-        { value: "03", unit: "min", place: "ORR Kolluru exit" },
-        { value: "05", unit: "min", place: "Nagulapalli station" },
-        { value: "10", unit: "min", place: "Neopolis" },
-        { value: "35", unit: "min", place: "Airport" },
-      ],
-    },
-  ],
-};
-
-// ---------------------------------------------------------------- Construction progress
-export const progress = {
-  heading: ["Construction", "progress"],
-  label: ["Updates", "from site"],
-  updates: [
-    {
-      project: "Neo",
-      when: "Latest update",
-      youtubeId: "nSnKY_HT1xM",
-    },
-  ],
-  emptyNote: "No site update has been published for this project yet. Updates will appear here as construction moves ahead.",
 };
 
 // ---------------------------------------------------------------- News

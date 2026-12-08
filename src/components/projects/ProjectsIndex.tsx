@@ -17,7 +17,7 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
   const upcoming = projects.filter((project) => project.status === "Upcoming").length;
 
   return (
-    <section data-theme="dark" className="bg-[#151717] py-[60px] text-white md:py-[112px]">
+    <section data-theme="dark" className="bg-[#151717] py-[60px] text-white md:py-[80px]">
       {/* Label + title */}
       <div className="grid grid-cols-1 gap-5 px-5 md:grid-cols-12">
         <p className="text-small md:col-span-5">Projects</p>
@@ -45,7 +45,7 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
                   {index + 1}
                 </span>
 
-                {/* Status + area, then a short description from the project's own copy */}
+                {/* Status + area, a short description from the project's own copy, then the RERA number */}
                 <div className="md:col-span-3">
                   <p className="text-small text-white/60">
                     {project.status} · {project.area}
@@ -53,6 +53,11 @@ export function ProjectsIndex({ projects }: { projects: Project[] }) {
                   <p className="mt-3 line-clamp-6 text-[16px] leading-[24px] font-medium md:text-[18px] md:leading-[27px]">
                     {project.kind === "full" ? project.sections.tower.lead : project.description}
                   </p>
+                  {project.rera && (
+                    <p className="text-small mt-5 text-white/60">
+                      TG RERA <span className="text-white">{project.rera}</span>
+                    </p>
+                  )}
                 </div>
 
                 {/* Project name, very large, with an underline and an arrow on hover */}

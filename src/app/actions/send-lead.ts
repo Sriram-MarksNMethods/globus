@@ -10,13 +10,14 @@
   The URL stays on the server, so it never shows up in the browser.
 
   Until it is set, the form tells the visitor to call instead, so no lead is silently lost.
+  (On the local dev server only, it pretends to send instead, so the animation can be tested.)
 */
 
 export type LeadState = { status: "idle" | "sent" | "error"; message: string };
 
 // The fields each form must fill in. Anything else in the form is sent along as optional.
 const REQUIRED: Record<string, string[]> = {
-  contact: ["name", "email", "phone", "project", "consent"],
+  contact: ["name", "email", "phone", "project", "purpose", "consent"],
   partner: ["name", "email", "phone", "consent"],
   career: ["name", "email", "phone", "role", "consent"],
 };
@@ -48,6 +49,14 @@ export async function sendLead(_previous: LeadState, formData: FormData): Promis
   lead.phone = `+91${digits}`;
 
   const webhook = process.env.LEAD_WEBHOOK_URL;
+
+  // Local testing only (npm run dev, no webhook set): pretend it was delivered, so the send animation
+  // and the thank-you page can be checked. The lead is printed in the terminal instead. Never happens on the live site.
+  if (!webhook && process.env.NODE_ENV === "development") {
+    console.info(`[send-lead] DEV ONLY, not delivered anywhere (no LEAD_WEBHOOK_URL):`, lead);
+    return { status: "sent", message: "Thank you. We'll be in touch shortly." };
+  }
+
   if (!webhook) {
     console.warn(`[send-lead] LEAD_WEBHOOK_URL is not set, a "${form}" lead was not delivered.`);
     return { status: "error", message: FALLBACK };

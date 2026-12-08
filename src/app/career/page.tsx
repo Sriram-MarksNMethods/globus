@@ -12,14 +12,11 @@ export const metadata: Metadata = {
 export default function CareerPage() {
   return (
     <main className="bg-white">
-      <section className="pt-[90px] pb-[80px] md:pt-[160px]">
-        <h1 className="text-h1 flex flex-col px-5 md:flex-row md:justify-between">
-          <span>{career.heading[0]}</span>
-          <span>{career.heading[1]}</span>
-        </h1>
-        <p className="text-copy mt-5 px-5 text-[#555] md:text-grey md:ml-[50%] md:max-w-[453px]">{career.intro}</p>
+      <section className="pt-[90px] pb-[80px] md:pt-[140px]">
+        <h1 className="text-h1 px-5 text-center">{career.heading.join(" ")}</h1>
+        <p className="text-copy mx-auto mt-5 max-w-[453px] px-5 text-center text-[#555] md:text-grey">{career.intro}</p>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[120px] md:grid-cols-12">
+        <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[60px] md:grid-cols-12">
           <div className="md:col-span-4">
             <h2 className="text-h2">{career.poolTitle}</h2>
             <p className="text-copy mt-4 text-[#555] md:text-grey">{career.pool}</p>
@@ -39,7 +36,7 @@ export default function CareerPage() {
           </div>
         </div>
       </section>
-      <Footer breadcrumb="Careers" />
+      <Footer />
     </main>
   );
 }

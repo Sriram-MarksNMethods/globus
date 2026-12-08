@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findProject, projects } from "@/content/projects";
 import {
-  Amenities, Enquire, Highlights, KeyFacts, MoreProjects, Overview, ProjectHero, ProjectLocation,
+  Amenities, Highlights, KeyFacts, MoreProjects, Overview, ProjectHero, ProjectLocation,
 } from "@/components/project/ProjectSections";
 import { Gallery } from "@/components/project/Gallery";
 import { PlanViewer } from "@/components/project/PlanViewer";
-import { ScrollSequence } from "@/components/project/ScrollSequence";
 import { UpcomingProjectPage } from "@/components/projects/UpcomingProjectPage";
+import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,6 +37,7 @@ export default async function ProjectPage({ params }: Props) {
     return (
       <main>
         <UpcomingProjectPage project={project} />
+        <ContactSection project={project.name} />
         <Footer />
       </main>
     );
@@ -47,15 +48,14 @@ export default async function ProjectPage({ params }: Props) {
       <ProjectHero project={project} />
       <KeyFacts project={project} />
       <Overview project={project} />
-      {project.sequence && <ScrollSequence folder={project.sequence.folder} frames={project.sequence.frames} />}
       <Highlights project={project} />
       <Gallery content={project.sections.views} />
       <Amenities project={project} />
       <PlanViewer content={project.sections.homes} />
       <ProjectLocation project={project} />
-      <Enquire project={project} />
       <MoreProjects project={project} />
-      <Footer breadcrumb={project.name} />
+      <ContactSection project={project.name} />
+      <Footer />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
@@ -17,6 +17,14 @@ export const metadata: Metadata = {
   title: "Globus Developers | Luxury Real Estate in Hyderabad", // DRAFT
   description:
     "Globus Developers crafts luxury villas, residences and townships across Hyderabad: Neo, Altus, Treasor and Floresta, with Westlyn and Tukkuguda coming next.", // DRAFT
+};
+
+/* interactiveWidget "resizes-visual": on phones the keyboard slides over the page instead of shrinking it.
+   Without it (Android) every full-screen section shrinks when a form field is tapped and the page jumps. */
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "resizes-visual",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

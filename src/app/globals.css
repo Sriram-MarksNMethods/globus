@@ -73,31 +73,31 @@
 }
 
 @utility text-body {
-  font-size: 13px;
-  line-height: 16px;
+  font-size: 14px;
+  line-height: 18px;
   font-weight: 500;
   /* Tablets and up */
   @media (width >= 640px) {
-    font-size: 14px;
-    line-height: 18px;
+    font-size: 15px;
+    line-height: 20px;
   }
 }
 
 @utility text-small {
-  font-size: 10px;
-  line-height: 13px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 500;
   letter-spacing: 0.01em;
   /* Tablets and up */
   @media (width >= 640px) {
-    font-size: 11px;
-    line-height: 14px;
+    font-size: 13px;
+    line-height: 17px;
     letter-spacing: 0;
   }
 }
 
 /*
-  Longer paragraphs. Desktop: the same body style as text-body.
+  Longer paragraphs. Desktop: a touch bigger than text-body.
   Phones and portrait tablets: bigger and lighter, because a block of small
   text is hard to read on a small screen.
 */
@@ -110,10 +110,18 @@
     line-height: 25px;
   }
   @media (width >= 1024px) {
-    font-size: 14px;
-    line-height: 18px;
+    font-size: 16px;
+    line-height: 22px;
     font-weight: 500;
   }
+}
+
+/* Submit button while sending: a line that grows across and leaves to the right. */
+@keyframes sending {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  50.01% { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
 }
 
 /* Lenis smooth scroll (from the Lenis docs). */

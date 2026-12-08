@@ -40,7 +40,7 @@ export function Intro({ content: intro }: { content: IntroContent }) {
           className="absolute right-5 bottom-5 flex size-[30px] items-center justify-center rounded-[5px] bg-white/80"
         >
           <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
-            <path d="M6 0v13M1 8l5 5 5-5" stroke="currentColor" strokeWidth="1.2" fill="none" />
+            <path d="M6 0.6v12.2M1 7.6l5 5 5-5" stroke="currentColor" strokeWidth="1.2" fill="none" />
           </svg>
         </a>
 

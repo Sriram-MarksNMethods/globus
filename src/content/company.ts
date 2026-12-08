@@ -4,6 +4,7 @@
 */
 
 export const PROJECT_NAMES = ["Neo", "Altus", "Treasor", "Floresta", "Tukkuguda", "Westlyn"];
+export const PURPOSES = ["Site visit", "Brochure download", "General enquiry"];
 
 export const office = {
   address:

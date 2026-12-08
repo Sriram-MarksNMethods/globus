@@ -26,10 +26,7 @@ export function ProjectsHero() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
-        <h1 className="text-h1 absolute inset-x-5 bottom-5 flex flex-col text-white">
-          <span>Our</span>
-          <span>projects</span>
-        </h1>
+        <h1 className="text-h1 absolute inset-x-5 bottom-5 text-center text-white">Our projects</h1>
       </motion.div>
     </section>
   );

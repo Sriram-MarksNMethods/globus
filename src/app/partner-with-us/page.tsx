@@ -12,11 +12,8 @@ export const metadata: Metadata = {
 export default function PartnerPage() {
   return (
     <main className="bg-white">
-      <section className="pt-[90px] pb-[80px] md:pt-[160px]">
-        <h1 className="text-h1 flex flex-col px-5 md:flex-row md:justify-between">
-          <span>{partner.heading[0]}</span>
-          <span>{partner.heading[1]}</span>
-        </h1>
+      <section className="pt-[90px] pb-[80px] md:pt-[140px]">
+        <h1 className="text-h1 px-5 text-center">{partner.heading.join(" ")}</h1>
 
         <div className="mt-10 grid grid-cols-1 gap-5 px-5 md:mt-[80px] md:grid-cols-12">
           <div className="flex flex-col gap-6 md:col-span-4">
@@ -40,7 +37,7 @@ export default function PartnerPage() {
           </div>
         </div>
       </section>
-      <Footer breadcrumb="Partner with us" />
+      <Footer />
     </main>
   );
 }

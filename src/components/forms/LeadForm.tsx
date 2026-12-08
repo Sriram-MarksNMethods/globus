@@ -1,12 +1,18 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { sendLead, type LeadState } from "@/app/actions/send-lead";
-import { PlusIcon } from "@/components/ui/Button";
+import { CORNER_ICON, FillingPlus } from "@/components/ui/Button";
 
 /*
-  Wraps a form's fields: sends them with the `sendLead` server action,
-  shows errors under the fields, and swaps the form for a thank-you note once sent.
+  Wraps a form's fields: sends them with the `sendLead` server action and shows errors under the fields.
+  The browser only lets it send once every required field (*) is filled; the server checks them again.
+  Only when the server confirms the lead was delivered, in steps slow enough to see:
+  the button shows "Sending…" (at least SENDING_AT_LEAST ms), then "Sent" with a tick; a black panel wipes up
+  over the screen and the white logo rises in; then /thank-you opens, starting on the same black panel,
+  which lifts away like a curtain (ThankYou.tsx).
 
   Usage:
     <LeadForm form="contact" submitLabel="Submit enquiry">
@@ -15,24 +21,59 @@ import { PlusIcon } from "@/components/ui/Button";
     </LeadForm>
 */
 const START: LeadState = { status: "idle", message: "" };
+const SENDING_AT_LEAST = 1000; // ms; a fast server shouldn't make the sending state flash past
+const WIPE_AFTER = 600; // ms of "Sent" on the button before the panel starts
+const LEAVE_AFTER = 2400; // ms after sending until /thank-you opens (the panel has covered the screen, the logo has settled)
 
-export function LeadForm({ form, submitLabel, children }: { form: string; submitLabel: string; children: React.ReactNode }) {
-  const [state, action, pending] = useActionState(sendLead, START);
+// The server action, but never quicker than SENDING_AT_LEAST.
+async function sendSlowly(previous: LeadState, data: FormData) {
+  const [result] = await Promise.all([sendLead(previous, data), new Promise((done) => setTimeout(done, SENDING_AT_LEAST))]);
+  return result;
+}
+
+type FormProps = { form: string; submitLabel: string; children: React.ReactNode };
+
+/* Each finished send starts a fresh, empty form (a new `round`). Next.js keeps visited pages alive in the background,
+   so without this a sent form would still be "sent" when the visitor comes back, and would go to /thank-you again. */
+export function LeadForm(props: FormProps) {
+  const [round, setRound] = useState(0);
+  const nextRound = useCallback(() => setRound((value) => value + 1), []);
+  return <LeadFormRound key={round} {...props} onDone={nextRound} />;
+}
+
+function LeadFormRound({ form, submitLabel, children, onDone }: FormProps & { onDone: () => void }) {
+  const [state, action, pending] = useActionState(sendSlowly, START);
+  const sent = state.status === "sent";
+  // The picked project and purpose go along to /thank-you (?project=neo&purpose=…), which offers that project's brochure.
+  const [chosen, setChosen] = useState("");
+
+  // Have the thank-you page ready, then go there once the wipe has covered the screen.
+  const router = useRouter();
+  useEffect(() => {
+    router.prefetch("/thank-you");
+  }, [router]);
+  useEffect(() => {
+    if (!sent) return;
+    showSentWipe();
+    const timer = setTimeout(() => {
+      router.push(`/thank-you${chosen}`);
+      onDone(); // hidden behind the wipe: the form is empty again for next time
+    }, LEAVE_AFTER);
+    return () => clearTimeout(timer);
+  }, [sent, router, chosen, onDone]);
 
   // Sent by hand (not <form action>), because React empties a form after an action runs:
   // if the server answers "please fix your phone number", everything typed would be lost.
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const query = new URLSearchParams();
+    const project = String(data.get("project") ?? "");
+    const purpose = String(data.get("purpose") ?? "");
+    if (project) query.set("project", project.toLowerCase());
+    if (purpose) query.set("purpose", purpose);
+    setChosen(query.size ? `?${query}` : "");
     startTransition(() => action(data));
-  }
-
-  if (state.status === "sent") {
-    return (
-      <p role="status" className="text-h2 py-10">
-        {state.message}
-      </p>
-    );
   }
 
   return (
@@ -49,15 +90,72 @@ export function LeadForm({ form, submitLabel, children }: { form: string; submit
         </p>
       )}
 
+      {sent && (
+        <p role="status" className="sr-only">
+          {state.message}
+        </p>
+      )}
+
       <button
         type="submit"
-        disabled={pending}
-        className="group text-small mt-[10px] flex h-[50px] flex-col justify-between rounded-[5px] bg-black p-[10px] text-left text-white transition-colors duration-[600ms] hover:bg-[#333] disabled:opacity-60 md:col-span-2 md:w-[217px]"
+        disabled={pending || sent}
+        className="group text-small relative isolate mt-[10px] flex h-[50px] flex-col justify-between overflow-hidden rounded-[5px] bg-black p-[10px] text-left text-white md:col-span-2 md:w-[217px]"
       >
-        <span className="leading-none">{pending ? "Sending…" : submitLabel}</span>
-        <PlusIcon className="self-end" />
+        <span className="leading-none">{sent ? "Sent" : pending ? "Sending…" : submitLabel}</span>
+        {sent ? <TickIcon /> : <FillingPlus fill="bg-[#333]" spinning={pending} className={CORNER_ICON} />}
+        {/* While sending: a thin orange line runs along the bottom */}
+        {pending && <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left animate-[sending_1.2s_ease-in-out_infinite] bg-orange" aria-hidden="true" />}
       </button>
     </form>
+  );
+}
+
+/* After a confirmed send: a black panel wipes up over the whole screen and the white logo rises into the middle.
+   Added straight to <body> (not part of the form), so it stays put while the form resets and the next page loads;
+   ThankYou.tsx removes it once its own identical black curtain is on screen. */
+function showSentWipe() {
+  if (document.getElementById("sent-wipe")) return;
+  const panel = document.createElement("div");
+  panel.id = "sent-wipe";
+  panel.setAttribute("aria-hidden", "true");
+  panel.style.cssText =
+    "position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:#000;clip-path:inset(100% 0 0 0)";
+  const logo = document.createElement("img");
+  logo.src = "/brand/globus-logo-light.svg";
+  logo.alt = "";
+  logo.className = "h-[70px] w-auto md:h-[100px]";
+  logo.style.opacity = "0";
+  panel.appendChild(logo);
+  document.body.appendChild(panel);
+  panel.animate([{ clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)" }], {
+    delay: WIPE_AFTER,
+    duration: 1000,
+    easing: "cubic-bezier(0.76,0,0.24,1)",
+    fill: "forwards",
+  });
+  logo.animate([{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "translateY(0)" }], {
+    delay: WIPE_AFTER + 700,
+    duration: 800,
+    easing: "cubic-bezier(0.25,0.74,0.22,0.99)",
+    fill: "forwards",
+  });
+}
+
+/* The tick that replaces the plus once sent: drawn in a stroke. */
+function TickIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className={CORNER_ICON}>
+      {/* Drawn to the same 16px box edges as the plus, so it lands exactly where the plus was. */}
+      <motion.path
+        d="M0.6 9.4L5.6 15.2L15.4 0.8"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        fill="none"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+      />
+    </svg>
   );
 }
 
@@ -79,12 +177,16 @@ export function Field({
   );
 }
 
-/* A dropdown with its label. */
-export function SelectField({ name, label, options, wide = false }: { name: string; label: string; options: string[]; wide?: boolean }) {
+/* A dropdown with its label. `defaultValue` pre-picks one of the options. */
+export function SelectField({
+  name, label, options, wide = false, defaultValue,
+}: {
+  name: string; label: string; options: string[]; wide?: boolean; defaultValue?: string;
+}) {
   return (
     <label className={`text-small block text-grey ${wide ? "md:col-span-2" : ""}`}>
       {label} *
-      <select name={name} required defaultValue="" className={`${INPUT} mt-[6px] text-black`}>
+      <select name={name} required defaultValue={defaultValue && options.includes(defaultValue) ? defaultValue : ""} className={`${INPUT} mt-[6px] text-black`}>
         <option value="" disabled>
           Select
         </option>

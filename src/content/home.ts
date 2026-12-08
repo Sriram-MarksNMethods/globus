@@ -6,7 +6,7 @@
   Copy comes from globusdevelopers.com unless marked DRAFT — confirm DRAFT lines with the client.
 */
 
-import type { ChooseContent, FormatContent, IntroContent, PeopleContent, ViewsContent } from "./types";
+import type { FormatContent, IntroContent, PeopleContent } from "./types";
 
 export const site = {
   project: "Neo",
@@ -28,14 +28,6 @@ export const nav = {
     { label: "Partner With Us", href: "/partner-with-us" },
     { label: "Contact Us", href: "/contact" },
   ],
-  secondary: [
-    { label: "Location", href: "/location" },
-    { label: "Construction progress", href: "/progress" },
-  ],
-  tiles: [
-    { label: "Enquire now", href: "/contact" },
-    { label: "Book a site visit", href: "/contact" },
-  ],
 };
 
 export const intro: IntroContent = {
@@ -46,7 +38,9 @@ export const intro: IntroContent = {
 // "A legacy of landmarks": the photo that grows to full width.
 export const format: FormatContent = {
   heading: ["A legacy", "of", "landmarks"],
-  intro: "Our portfolio is a testament to our commitment to quality, innovation, and timeless design.",
+  // Both sentences are the live site's own copy (homepage + About story).
+  intro:
+    "Our portfolio is a testament to our commitment to quality, innovation, and timeless design. From villa estates and integrated townships to contemporary residences across Hyderabad’s prime growth corridors, our projects reflect a vision that blends luxury with long-term value.",
   image: { src: "/neo/aerial-lake-4k.webp", alt: "Aerial view of Neo and the lake" },
 };
 
@@ -65,37 +59,12 @@ export const people: PeopleContent = {
   heading: ["Room to", "breathe, high up"], // DRAFT
 };
 
-export const views: ViewsContent = {
-  lead: "Light-filled living rooms, balconies above the city, pools, gardens and calm corners to unwind, across every Globus home.", // DRAFT
-  images: [
-    { src: "/projects/altus/in-living.webp", alt: "Living room at Altus" },
-    { src: "/projects/treasor/in-balcony.webp", alt: "A couple on a balcony at Treasor at dusk" },
-    { src: "/projects/floresta/am-pool.webp", alt: "Swimming pool at Floresta" },
-    { src: "/projects/treasor/club-yoga.webp", alt: "Yoga studio in the Treasor clubhouse" },
-    { src: "/projects/altus/in-dining.webp", alt: "Dining room at Altus" },
-  ],
-  text: "Interiors and amenities at Altus, Treasor and Floresta, as rendered for Globus Developers.", // DRAFT
-}
-
 export const newsTeaser = {
   button: "All news and insights", // DRAFT
 };
 
-export const choose: ChooseContent = {
-  heading: ["Choose", "your home"],
-  buttons: [
-    { label: "View all projects", href: "/projects", dark: true }, // live site label
-    { label: "Book a site visit", href: "/contact", dark: false },
-  ],
-};
-
 export const footer = {
   // Copy below is word for word from the live site's footer.
-  cta: {
-    heading: "Let's build the future, together.",
-    text: "Connect with us to discover how we can bring your vision to life.",
-    button: { label: "Enquire now", href: "/contact" },
-  },
   columns: { links: "Quick Links", projects: "Our Projects", contact: "Contact Us" },
   socials: [
     { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61574410631523" },
@@ -104,7 +73,6 @@ export const footer = {
     { label: "LinkedIn", href: "https://www.linkedin.com/company/globus-developers/" },
   ],
   copyright: "© 2026 Globus Developers",
-  credit: { label: "Website by marks+methods", href: "https://www.marksandmethods.com" },
   disclaimer:
     "All images are artist’s impressions for illustration only. Plans, sizes and specifications are indicative and subject to approval by the authorities. This website is not an offer or a contract. TG RERA: Neo P02400010006 · Altus P02400008439 · Treasor P02400003226 · Floresta P01100007551.",
 };

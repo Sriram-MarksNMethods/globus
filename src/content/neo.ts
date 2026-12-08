@@ -56,7 +56,7 @@ export const location: LocationContent = {
     { minutes: "15", unit: ["min", "drive"], place: "HITEC City" },
   ],
   mapText: "Reputed schools and hospitals are five to ten minutes away, and the Gachibowli business district is a short drive along the ORR.", // DRAFT
-  map: { src: "/neo/map-kokapet.webp", alt: "Map of Kokapet with Neo marked" },
+  coords: { lat: 17.408515, lng: 78.3035234 },
   mapButton: "Open in Google Maps",
 };
 
@@ -78,5 +78,5 @@ export const homes: HomesContent = {
       text: "4 BHK with maid room in Tower B, from 3,430 to 4,565 sft. The 4,160 and 4,565 sft homes add a home theatre.",
     },
   ],
-  button: { label: "Enquire", href: "#choose" },
+  button: { label: "Enquire", href: "#enquire" },
 };

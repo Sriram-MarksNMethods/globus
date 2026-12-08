@@ -14,8 +14,8 @@ import { gDashes } from "@/components/brand/gDashes";
   2. the view pulls back and the G slides left to make room, the rest of the logo fades in beside it
      (the 3D G hands over to the real logo file here, so the logo is exact);
   3. the whole logo shrinks and flies into its place in the header, which then takes over.
-  Scrolling back up plays it in reverse, until the section has scrolled right off the top: then it is removed and the
-  towers hero becomes the top of the page. It stays gone when coming back to the homepage from another page, and only
+  Scrolling back up plays it in reverse, until the logo has landed: then the section is removed at once and the
+  towers hero is the top of the screen (no empty grey screen scrolling away first). It stays gone when coming back to the homepage from another page, and only
   plays again after a refresh or in a new tab.
   Without WebGL the logo simply sits in the middle and still flies to the header.
 */
@@ -196,7 +196,6 @@ export function Opening() {
 
     const openedAt = performance.now();
     let frame = 0;
-    let docked = false;
     function draw() {
       const box = section.getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight)));
@@ -222,30 +221,46 @@ export function Opening() {
       logo.style.transform = `translate(${mix(centred.left, to.left, fly)}px, ${mix(centred.top, to.top, fly)}px)`;
       hint.style.opacity = String(1 - stage(progress, [0, 0.04]));
 
-      // Hand over to the header logo once ours has landed (and take it back when scrolling up).
-      if (progress >= 1 !== docked) {
-        docked = progress >= 1;
-        if (docked) root.dataset.intro = "done";
-        else delete root.dataset.intro;
+      // The logo has landed in the header: the header takes over and the hero comes straight in.
+      if (progress >= 1) {
+        finish(section.offsetTop, true);
+        return;
       }
       frame = requestAnimationFrame(draw);
     }
 
-    // Only run while the section is on screen. Once it has scrolled right off the top, take it out of the page
-    // and move the scroll up by its height in the same frame, so what is on screen doesn't move.
+    // Take the section out of the page and scroll to `y` in the same frame.
+    // `dissolve`: lay a grey sheet (the same grey as the empty opening screen) over the page first,
+    // then fade it out, so the hero comes up through the grey instead of cutting in.
+    let finished = false;
+    function finish(y: number, dissolve = false) {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(frame);
+      if (dissolve && !reduceMotion) {
+        const sheet = document.createElement("div");
+        sheet.setAttribute("aria-hidden", "true");
+        sheet.style.cssText = "position:fixed;inset:0;z-index:35;background:#e2e2e2;pointer-events:none";
+        document.body.appendChild(sheet);
+        sheet
+          .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: "cubic-bezier(0.25,0.74,0.22,0.99)", fill: "forwards" })
+          .finished.then(() => sheet.remove());
+      }
+      root.dataset.intro = "done";
+      logo.style.opacity = "0";
+      section.style.display = "none";
+      lenisRef.current?.scrollTo(y, { immediate: true, force: true });
+      window.scrollTo(0, y);
+      playedThisVisit = true;
+      setGone(true);
+    }
+
+    // Only run while the section is on screen. If it has somehow scrolled right off the top (a jump down the page),
+    // remove it and move the scroll up by its height, so what is on screen doesn't move.
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
       if (entry.isIntersecting) draw();
-      else if (entry.boundingClientRect.top < 0) {
-        root.dataset.intro = "done";
-        logo.style.opacity = "0";
-        const y = window.scrollY - section.offsetHeight;
-        section.style.display = "none";
-        lenisRef.current?.scrollTo(y, { immediate: true, force: true });
-        window.scrollTo(0, y);
-        playedThisVisit = true;
-        setGone(true);
-      }
+      else if (entry.boundingClientRect.top < 0) finish(window.scrollY - section.offsetHeight);
     });
     visibility.observe(section);
 

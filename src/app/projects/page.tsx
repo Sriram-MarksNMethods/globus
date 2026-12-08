@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { projects } from "@/content/projects";
 import { ProjectsIndex } from "@/components/projects/ProjectsIndex";
 import { ProjectsHero } from "@/components/projects/ProjectsHero";
+import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
@@ -16,6 +17,8 @@ export default function ProjectsPage() {
       <ProjectsHero />
 
       <ProjectsIndex projects={projects} />
+
+      <ContactSection />
 
       <Footer />
     </main>

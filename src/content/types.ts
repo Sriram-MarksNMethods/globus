@@ -48,7 +48,7 @@ export type LocationContent = {
   text: string;
   times: { minutes: string; unit: string[]; place: string }[];
   mapText: string;
-  map: Picture;
+  coords: { lat: number; lng: number }; // the pin on the Google map (from the live site's map embeds)
   mapButton: string;
   mapsUrl: string;
 };
@@ -73,7 +73,3 @@ export type HomesContent = {
   button: Link;
 };
 
-export type ChooseContent = {
-  heading: string[];
-  buttons: { label: string; href: string; dark: boolean }[];
-};

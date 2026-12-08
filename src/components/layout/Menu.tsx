@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { nav } from "@/content/home";
-import { PlusIcon } from "@/components/ui/Button";
+import { footer, nav } from "@/content/home";
 
 /*
-  Full-screen menu: a plain light screen with a centred grey panel on top.
-  Left: main links (large) and secondary links (small, at the bottom).
-  Right: two tiles with a plus button each (tablets and desktops; phones show the links only).
+  Full-screen menu: a plain light screen with one centred grey card on top.
+  Main links large at the top; under a rule, the social links in a row.
+  The card is as tall as its content. Any click closes the menu: a link, a social link (opens a new tab),
+  the card itself or the space around it.
 */
 export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
@@ -16,48 +16,31 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
         open ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       aria-hidden={!open}
+      onClick={onClose}
     >
-      <div className="absolute inset-x-5 top-[100px] bottom-5 flex md:inset-x-auto md:top-[141px] md:bottom-auto md:left-1/2 md:h-[640px] md:w-[690px] md:-translate-x-1/2 tablet:inset-x-auto tablet:top-[141px] tablet:bottom-auto tablet:left-1/2 tablet:h-[640px] tablet:w-[690px] tablet:-translate-x-1/2">
-        {/* Left column (scrolls on its own if the screen is too short, e.g. a phone held sideways) */}
-        <div data-lenis-prevent className="flex flex-1 flex-col justify-between gap-5 overflow-y-auto overscroll-contain rounded-l-[5px] bg-soft p-5">
-          <ul>
-            {nav.main.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} onClick={onClose} className="text-h2 block py-[2px] hover:text-grey md:text-[32px] md:leading-[35px] tablet:text-[32px] tablet:leading-[35px]">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ul>
-            {nav.secondary.map((link) => (
-              <li key={link.label}>
-                <Link href={link.href} onClick={onClose} className="text-small block py-[2px] hover:text-grey">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Right column: two tiles */}
-        <div className="hidden w-[216px] flex-col border-l border-black/10 md:flex tablet:flex">
-          {nav.tiles.map((tile, index) => (
-            <Link
-              key={tile.label}
-              href={tile.href}
-              onClick={onClose}
-              className={`group flex flex-1 flex-col justify-between bg-soft p-5 ${
-                index === 0 ? "rounded-tr-[5px] border-b border-black/10" : "rounded-br-[5px]"
-              }`}
-            >
-              <span className="text-small">{tile.label}</span>
-              <span className="flex size-[30px] items-center justify-center self-end rounded-[5px] bg-chip">
-                <PlusIcon />
-              </span>
-            </Link>
+      <div
+        data-lenis-prevent
+        className="absolute inset-x-5 top-[100px] flex max-h-[calc(100svh-120px)] flex-col gap-[60px] overflow-y-auto overscroll-contain rounded-[5px] bg-soft p-5 md:inset-x-auto md:top-[141px] md:left-1/2 md:max-h-[calc(100svh-161px)] md:w-[560px] md:-translate-x-1/2 md:gap-[80px] md:p-[30px] tablet:inset-x-auto tablet:top-[141px] tablet:left-1/2 tablet:max-h-[calc(100svh-161px)] tablet:w-[560px] tablet:-translate-x-1/2 tablet:gap-[80px] tablet:p-[30px]"
+      >
+        <ul>
+          {nav.main.map((link) => (
+            <li key={link.label}>
+              <Link href={link.href} className="text-h2 block py-[2px] hover:text-grey md:text-[32px] md:leading-[35px] tablet:text-[32px] tablet:leading-[35px]">
+                {link.label}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
+
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 border-t border-black/10 pt-5">
+          {footer.socials.map((social) => (
+            <li key={social.label}>
+              <a href={social.href} target="_blank" rel="noreferrer" className="text-body block py-[2px] text-grey hover:text-black">
+                {social.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

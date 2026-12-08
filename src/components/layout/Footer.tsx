@@ -2,39 +2,19 @@ import Link from "next/link";
 import { footer, nav } from "@/content/home";
 import { office } from "@/content/company";
 import { projects } from "@/content/projects";
-import { Button } from "@/components/ui/Button";
 
 /*
   Black footer (same content as the live site's footer, in this site's style):
-  1. Enquiry prompt with a button.
-  2. Four columns: quick links, ongoing projects, contact details, social links.
-  3. White Globus logo with copyright, privacy policy and credit; disclaimer below.
-  Inner pages pass `breadcrumb` to show "Home / Page" along the top.
+  1. Four columns: quick links, ongoing projects, contact details, social links.
+  2. White Globus logo with copyright and privacy policy; disclaimer below.
 */
 const ongoing = projects.filter((project) => project.status === "Ongoing");
 
-export function Footer({ breadcrumb }: { breadcrumb?: string }) {
+export function Footer() {
   return (
-    <footer data-theme="dark" className={`relative z-10 bg-black px-5 pb-5 text-white md:pt-[110px] ${breadcrumb ? "pt-[90px]" : "pt-[60px]"}`}>
-      {breadcrumb && (
-        <nav aria-label="Breadcrumb" className="text-small absolute inset-x-5 top-5 flex gap-2 border-b border-white/15 pb-4 text-grey">
-          <Link href="/" className="text-white hover:text-grey">Home</Link>
-          <span>/</span>
-          <span>{breadcrumb}</span>
-        </nav>
-      )}
-
-      {/* 1. Enquiry prompt */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
-        <h2 className="text-h1 md:col-span-7">{footer.cta.heading}</h2>
-        <div className="flex flex-col gap-6 md:col-span-3 md:col-start-10 md:justify-end">
-          <p className="text-body text-grey">{footer.cta.text}</p>
-          <Button href={footer.cta.button.href} label={footer.cta.button.label} onDark />
-        </div>
-      </div>
-
-      {/* 2. Columns */}
-      <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 border-t border-white/15 pt-5 md:mt-[72px] md:grid-cols-12">
+    <footer data-theme="dark" className="relative z-10 bg-black px-5 pt-[60px] pb-5 text-white md:pt-[80px]">
+      {/* 1. Columns */}
+      <div className="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-12">
         <FooterColumn title={footer.columns.links} className="md:col-span-3">
           {nav.main.map((link) => (
             <li key={link.label}>
@@ -74,7 +54,7 @@ export function Footer({ breadcrumb }: { breadcrumb?: string }) {
         </ul>
       </div>
 
-      {/* 3. Logo row + disclaimer */}
+      {/* 2. Logo row + disclaimer */}
       <div className="mt-[48px] flex flex-col gap-3 md:mt-[72px] md:flex-row md:items-end md:justify-between">
         <Link href="/" aria-label="Globus Developers, home" className="mb-3 self-start md:mb-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -84,17 +64,9 @@ export function Footer({ breadcrumb }: { breadcrumb?: string }) {
         <Link href="/privacy-policy" className="text-small text-grey hover:text-white md:mb-[12px]">
           Privacy policy
         </Link>
-        <Link
-          href={footer.credit.href}
-          target="_blank"
-          rel="noreferrer"
-          className="text-small text-grey hover:text-white md:mb-[12px]"
-        >
-          {footer.credit.label}
-        </Link>
       </div>
 
-      <p className="text-small mx-auto mt-8 max-w-[1100px] text-center text-white/30">{footer.disclaimer}</p>
+      <p className="text-small mx-auto mt-8 max-w-[1100px] text-center text-white/55">{footer.disclaimer}</p>
     </footer>
   );
 }

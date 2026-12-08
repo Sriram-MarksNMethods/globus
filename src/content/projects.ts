@@ -22,14 +22,13 @@ type ProjectBase = {
   status: ProjectStatus;
   tagline: string; // e.g. "3 & 4 BHK Apartments"
   rera?: string;
+  brochure?: string; // PDF in public/brochures/<slug>.pdf; the thank-you page offers it only when set
   card: { src: string; alt: string }; // image on the Projects page
 };
 
 export type FullProject = ProjectBase & {
   kind: "full";
   facts: { value: string; label: string }[]; // the key numbers under the hero
-  // Optional camera move that plays as you scroll (frames from tools/scroll-sequence/extract.sh).
-  sequence?: { folder: string; frames: number };
   sections: {
     intro: IntroContent;
     tower: TowerContent;
@@ -105,7 +104,6 @@ export const projects: Project[] = [
     tagline: "3 & 4 BHK Apartments",
     rera: "P02400008439",
     card: { src: "/projects/altus/in-balcony.webp", alt: "Balcony at Altus with a glass railing over the city" },
-    sequence: { folder: "/projects/altus/sequence", frames: 137 },
     facts: [
       { value: "2", label: "Blocks" },
       { value: "3 & 4", label: "BHK" },
@@ -160,7 +158,7 @@ export const projects: Project[] = [
           { minutes: "5.6", unit: ["km", "away"], place: "Gachibowli ORR" },
         ],
         mapText: "Lingampalli railway station is 3 km away, Raidurg Metro 7.3 km and Rajiv Gandhi International Airport 34 km.",
-        map: { src: "/projects/altus/map.webp", alt: "Street map of Kondapur with Altus marked" },
+        coords: { lat: 17.4843816, lng: 78.336028 },
         mapButton: "Open in Google Maps",
         mapsUrl: "https://maps.google.com/?q=Hallmark+Altus+Kondapur",
       },
@@ -259,7 +257,7 @@ export const projects: Project[] = [
           { minutes: "25", unit: ["min", "drive"], place: "Airport" },
         ],
         mapText: "Jubilee Hills is 20 minutes away.",
-        map: { src: "/projects/treasor/map.webp", alt: "Street map of Kokapet with Treasor marked" },
+        coords: { lat: 17.38582, lng: 78.3287088 },
         mapButton: "Open in Google Maps",
         mapsUrl: "https://maps.google.com/?q=Hallmark+Treasor+Kokapet",
       },
@@ -358,7 +356,7 @@ export const projects: Project[] = [
           { minutes: "25", unit: ["min", "drive"], place: "Financial District" },
         ],
         mapText: "Aparna Mall in Nallagandla is 15 minutes away and Rajiv Gandhi International Airport 35 minutes.",
-        map: { src: "/projects/floresta/map.webp", alt: "Street map of Kollur with Floresta marked" },
+        coords: { lat: 17.501738, lng: 78.2445359 },
         mapButton: "Open in Google Maps",
         mapsUrl: "https://maps.google.com/?q=Hallmark+Floresta+Villas+Kollur",
       },
@@ -397,6 +395,7 @@ export const projects: Project[] = [
     kind: "upcoming",
     slug: "westlyn",
     name: "Westlyn",
+    brochure: "/brochures/westlyn.pdf",
     area: "Hyderabad",
     status: "Upcoming",
     tagline: "Villas",

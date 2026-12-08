@@ -8,30 +8,21 @@ import { FinRibbon } from "@/components/brand/FinRibbon";
 import { BlurReveal } from "@/components/ui/BlurReveal";
 
 /* ------------------------------------------------------------------ Hero */
-/* Headline split to both edges over the fin sculpture, small label in between.
-   Phones and tablets: headline near the top and label near the bottom, so neither sits on the fins' busy middle. */
+/* The fin sculpture video, full screen, no text on top.
+   The headline stays in the page for search engines and screen readers only (sr-only). */
 export function AboutHero() {
   return (
     <section className="relative h-svh overflow-hidden bg-white">
-      <FinRibbon className="absolute top-1/2 left-1/2 h-[115vh] w-[115vh] -translate-x-1/2 -translate-y-1/2" />
-      <h1 className="text-h1 absolute inset-x-5 top-[100px] flex flex-col md:top-1/2 md:-translate-y-1/2 md:flex-row md:justify-between">
-        <span>{about.heading[0]}</span>
-        <span>{about.heading[1]}</span>
-      </h1>
-      <p className="text-body absolute right-5 bottom-10 left-5 text-center text-grey md:top-[calc(50%-60px)] md:bottom-auto md:left-[33vw] md:right-auto md:w-[200px]">
-        {about.label.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </p>
+      <FinRibbon fill className="absolute inset-0 size-full" />
+      <h1 className="sr-only">{about.heading.join(" ")}</h1>
     </section>
   );
 }
 
 /* ------------------------------------------------------------------ Philosophy */
 /*
-  Pinned full-screen photo with a frosted card on the right (along the bottom on phones and tablets).
+  Pinned full-screen photo: caption on the left, centred on the height; a compact frosted card on the right
+  (along the bottom on phones and tablets), only as big as its content.
   Scrolling steps through Vision → Precision → Legacy: the photo cross-fades,
   the card's bars fill and its text blurs in.
 */
@@ -57,25 +48,20 @@ export function Philosophy() {
             <ParallaxImage src={pillar.image.src} alt={pillar.image.alt} sizes="100vw" className="object-cover" />
           </motion.div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-        <p className="text-h2 absolute top-[100px] left-5 max-w-[453px] pr-5 md:top-auto md:bottom-5 md:pr-0">
-          {about.philosophy.caption[0]}
-          <br />
-          {about.philosophy.caption[1]}
+        <p className="text-h2 absolute top-[100px] left-5 max-w-[420px] pr-5 md:top-1/2 md:-translate-y-1/2 md:pr-0">
+          {about.philosophy.caption.join(" ")}
         </p>
 
-        <div className="absolute inset-x-5 bottom-5 flex flex-col rounded-[5px] bg-[rgba(80,80,80,0.85)] p-5 md:top-[103px] md:right-5 md:left-auto md:w-[453px]">
+        <div className="absolute inset-x-5 bottom-5 flex flex-col rounded-[5px] bg-[rgba(80,80,80,0.85)] p-5 md:top-1/2 md:right-5 md:bottom-auto md:left-auto md:w-[420px] md:-translate-y-1/2 md:p-[30px]">
           <div className="flex gap-5">
             {pillars.map((pillar, index) => (
               <Bar key={pillar.name} index={index} count={pillars.length} progress={scrollYProgress} />
             ))}
           </div>
-          <div className="mt-5 flex items-start justify-between md:mt-[35px]">
-            <p className="text-h1">{active + 1}</p>
-            <p className="text-small text-white/60">/ {pillars.length}</p>
-          </div>
-          <div className="relative mt-8 min-h-[130px] md:mt-auto md:mb-auto md:min-h-[110px]">
+          <p className="text-h1 mt-5 md:mt-[30px]">{active + 1}</p>
+          <div className="relative mt-8 min-h-[130px] md:mt-[40px] md:min-h-[120px]">
             {pillars.map((pillar, index) => (
               <div key={pillar.name} className="absolute inset-x-0 top-0">
                 <BlurReveal text={pillar.name} show={index === active} className="text-h2" />
@@ -99,18 +85,18 @@ function Bar({ index, count, progress }: { index: number; count: number; progres
 }
 
 /* ------------------------------------------------------------------ Story */
-/* Lead line on the right, photo left, two paragraphs beside it. */
+/* Centred lead line, then the photo left with two paragraphs beside it, centred on its height. */
 export function Story() {
   return (
-    <section className="bg-white pt-[60px] md:pt-[240px]">
+    <section className="bg-white pt-[40px] md:pt-[80px]">
       <div className="grid grid-cols-1 gap-5 px-5 md:grid-cols-12">
-        <p className="text-h2 md:col-span-6 md:col-start-7">{about.story.lead}</p>
+        <p className="text-h2 mb-5 text-center md:col-span-8 md:col-start-3 md:mb-[80px]">{about.story.lead}</p>
         <div className="relative aspect-[927/618] overflow-hidden rounded-[5px] md:col-span-8">
           <ParallaxImage src={about.story.image.src} alt={about.story.image.alt} sizes="66vw" className="object-cover" />
         </div>
-        <div className="flex flex-col gap-4 md:col-span-4 md:justify-end">
+        <div className="flex flex-col gap-5 md:col-span-4 md:justify-center md:pl-5">
           {about.story.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 20)} className="text-copy text-[#555] md:text-grey">
+            <p key={paragraph.slice(0, 20)} className="text-[17px] leading-[26px] text-[#444] md:text-[20px] md:leading-[30px]">
               {paragraph}
             </p>
           ))}
@@ -119,28 +105,3 @@ export function Story() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ Numbers */
-/* Three grey tiles: big number top-left, label bottom-right. */
-export function Numbers() {
-  return (
-    <section className="bg-white pt-[60px] md:pt-[240px]">
-      <ul className="grid grid-cols-1 gap-5 px-5 md:grid-cols-3">
-        {about.numbers.map((number) => (
-          <li key={number.value} className="flex min-h-[190px] flex-col justify-between rounded-[5px] bg-soft p-5 md:aspect-[453/414] md:min-h-0">
-            <div>
-              <p className="text-h1">{number.value}</p>
-              <p className="text-small mt-4 text-grey">{number.note}</p>
-            </div>
-            <p className="text-h2 text-right">
-              {number.label[0]}
-              <br />
-              {number.label[1]}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
