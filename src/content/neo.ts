@@ -46,7 +46,7 @@ export const location: LocationContent = {
   heading: ["Close to", "everything"], // DRAFT
   label: ["Neopolis,", "Kokapet"],
   lead: "Neo sits in Neopolis, minutes from the Outer Ring Road, the Financial District and the offices of Gachibowli and HITEC City.", // DRAFT
-  image: { src: "/neo/towers-night-road.webp", alt: "Neo towers beside the road at night" },
+  image: { src: "/neo/aerial-lake.webp", alt: "Neo from above, with the lake and the green of Neopolis around it" },
   button: { label: "Location", href: "#map" },
   text: "Combining sustainable planning with investment potential, Neopolis represents Hyderabad’s future in premium real estate and modern urban living.",
   times: [
@@ -66,16 +66,39 @@ export const homes: HomesContent = {
   intro: "Three home types across two towers, each laid out for light, privacy and room to grow.", // DRAFT
   slides: [
     {
-      image: { src: "/neo/plan-3bhk-tower-a.webp", alt: "3 BHK floor plan, Tower A" },
-      text: "3 BHK in Tower A, from 2,235 sft north facing to 2,300 sft west facing, with 11 ft ceilings throughout.",
+      plans: [
+        { src: "/neo/plans/a-typical.webp", alt: "Typical floor plan, Tower A" },
+        { src: "/neo/plans/a-typical-47-56.webp", alt: "Typical floor plan, Tower A, floors 47 to 56" },
+        { src: "/neo/plans/a-3bhk-2235-n-4.webp", alt: "2,235 sft 3 BHK, north facing, Tower A" },
+        { src: "/neo/plans/a-3bhk-2235-n-5.webp", alt: "2,235 sft 3 BHK, north facing, Tower A" },
+        { src: "/neo/plans/a-3bhk-2300-e.webp", alt: "2,300 sft 3 BHK, east facing, Tower A" },
+        { src: "/neo/plans/a-3bhk-2300-w.webp", alt: "2,300 sft 3 BHK, west facing, Tower A" },
+      ],
+      text: "3 BHK · Tower A",
     },
     {
-      image: { src: "/neo/plan-4bhk-tower-a.webp", alt: "4 BHK floor plan, Tower A" },
-      text: "4 BHK in Tower A in four sizes: 3,095, 3,215, 3,220 and 3,460 sft, facing east and west.",
+      plans: [
+        { src: "/neo/plans/a-4bhk-3095-w.webp", alt: "3,095 sft 4 BHK, west facing, Tower A" },
+        { src: "/neo/plans/a-4bhk-3215-w.webp", alt: "3,215 sft 4 BHK, west facing, Tower A" },
+        { src: "/neo/plans/a-4bhk-3220-e.webp", alt: "3,220 sft 4 BHK, east facing, Tower A" },
+        { src: "/neo/plans/a-4bhk-3460-e.webp", alt: "3,460 sft 4 BHK, east facing, Tower A" },
+      ],
+      text: "4 BHK · Tower A",
     },
     {
-      image: { src: "/neo/plan-4bhk-maid-tower-b.webp", alt: "4 BHK with maid room floor plan, Tower B" },
-      text: "4 BHK with maid room in Tower B, from 3,430 to 4,565 sft. The 4,160 and 4,565 sft homes add a home theatre.",
+      plans: [
+        { src: "/neo/plans/b-typical.webp", alt: "Typical floor plan, Tower B" },
+        { src: "/neo/plans/b-4bhk-3430-n.webp", alt: "3,430 sft 4 BHK with maid room, north facing, Tower B" },
+        { src: "/neo/plans/b-4bhk-3645-w.webp", alt: "3,645 sft 4 BHK with maid room, west facing, Tower B" },
+        { src: "/neo/plans/b-4bhk-3690-w.webp", alt: "3,690 sft 4 BHK with maid room, west facing, Tower B" },
+        { src: "/neo/plans/b-4bhk-4160-e.webp", alt: "4,160 sft 4 BHK with home theatre and maid room, east facing, Tower B" },
+        { src: "/neo/plans/b-4bhk-4565-e.webp", alt: "4,565 sft 4 BHK with home theatre and maid room, east facing, Tower B" },
+      ],
+      text: "4 BHK · Tower B",
+    },
+    {
+      plans: [{ src: "/neo/plans/master-plan.webp", alt: "Neo master plan" }],
+      text: "Master plan",
     },
   ],
   button: { label: "Enquire", href: "#enquire" },

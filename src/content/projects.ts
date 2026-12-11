@@ -46,6 +46,7 @@ export type UpcomingProject = ProjectBase & {
   heading: string[];
   description: string;
   hero: { src: string; alt: string };
+  gallery?: { src: string; alt: string }[]; // every image of the project from the live site
 };
 
 export type Project = FullProject | UpcomingProject;
@@ -75,7 +76,7 @@ export const projects: Project[] = [
       crown: neo.crown,
       location: neo.location,
       people: {
-        image: { src: "/neo/towers-night-road.webp", alt: "Neo towers beside the road at night" },
+        image: { src: "/neo/aerial-decks.webp", alt: "The landscaped decks at the crown of Neo, from above" },
         label: "Neo by Globus",
         heading: ["Life at", "the crown"], // DRAFT
       },
@@ -84,9 +85,10 @@ export const projects: Project[] = [
         images: [
           { src: "/neo/tower-sky.webp", alt: "Neo against the sky" },
           { src: "/neo/facade-front.webp", alt: "Front elevation" },
-          { src: "/neo/towers-night-road.webp", alt: "Neo at night" },
+          { src: "/neo/tower-dusk.webp", alt: "Neo at dusk" },
           { src: "/neo/crown-decks.webp", alt: "Crown decks" },
           { src: "/neo/aerial-lake-4k.webp", alt: "Aerial view" },
+          { src: "/neo/aerial-lake.webp", alt: "Neo" },
         ],
         text: "Views of Neo from every side, from the street to the sky decks, as rendered for Globus Developers.", // DRAFT
       },
@@ -175,6 +177,23 @@ export const projects: Project[] = [
           { src: "/projects/altus/am-cowork.webp", alt: "Co-working space" },
           { src: "/projects/altus/club-pool.webp", alt: "Pool deck beside the towers" },
           { src: "/projects/altus/in-bedroom.webp", alt: "Bedroom" },
+          { src: "/projects/altus/towers-dusk.webp", alt: "Altus" },
+          { src: "/projects/altus/live/project-highlight-1.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-projecthighlights-1200x800-copy-3.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-projecthighlights-1200x800.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-gallery-1.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-gallery-2.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-gallery-3.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-gallery-4.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-gallery-5.webp", alt: "Altus" },
+          { src: "/projects/altus/live/altus-clubhouse-9.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-1.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-2.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-4.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-5.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-6.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-7.webp", alt: "Altus, clubhouse" },
+          { src: "/projects/altus/live/altus-clubhouse-8.webp", alt: "Altus, clubhouse" },
         ],
         text: "Sky garden, rooftop theatre, co-working space, biophilic garden, pickle ball, toddlers’ play area, senior citizen area and creche.",
       },
@@ -183,9 +202,50 @@ export const projects: Project[] = [
         heading: ["Find your", "home"],
         intro: "Three home types across Block A and Block B.", // DRAFT
         slides: [
-          { image: { src: "/projects/altus/in-living.webp", alt: "Altus living room" }, photo: true, text: "3 BHK in Block B, in five sizes: 1,760, 1,950, 2,265, 2,540 and 2,975 sft, across the north and south wings." },
-          { image: { src: "/projects/altus/in-bedroom.webp", alt: "Altus bedroom" }, photo: true, text: "4 BHK in Block B: two homes on each floor, 3,270 sft, facing the tennis and basketball courts." },
-          { image: { src: "/projects/altus/masterplan.webp", alt: "Altus master plan" }, text: "4 BHK with a home theatre in Block A: just two homes on each floor, 4,575 and 4,685 sft." },
+          {
+            plans: [
+              { src: "/projects/altus/plans/b-3bhk-1760-w.webp", alt: "1,760 sft 3 BHK, west facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-1950-e.webp", alt: "1,950 sft 3 BHK, east facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-2265-e.webp", alt: "2,265 sft 3 BHK, east facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-2540-w-a.webp", alt: "2,540 sft 3 BHK with study, west facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-2540-w-b.webp", alt: "2,540 sft 3 BHK with study, west facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-2975-w.webp", alt: "2,975 sft 3 BHK with study, west facing, Block B" },
+              { src: "/projects/altus/plans/b-3bhk-2975-e.webp", alt: "2,975 sft 3 BHK with study, east facing, Block B" },
+            ],
+            text: "3 BHK · Block B",
+          },
+          {
+            plans: [
+              { src: "/projects/altus/plans/b-4bhk-3270-w.webp", alt: "3,270 sft 4 BHK, west facing, Block B" },
+              { src: "/projects/altus/plans/b-4bhk-3270-e.webp", alt: "3,270 sft 4 BHK, east facing, Block B" },
+            ],
+            text: "4 BHK · Block B",
+          },
+          {
+            plans: [
+              { src: "/projects/altus/plans/a-4bhk-ht-4575-e.webp", alt: "4,575 sft 4 BHK with home theatre, east facing, Block A" },
+              { src: "/projects/altus/plans/a-4bhk-ht-4685-n.webp", alt: "4,685 sft 4 BHK with home theatre, north facing, Block A" },
+            ],
+            text: "4 BHK · Block A",
+          },
+          {
+            plans: [
+              { src: "/projects/altus/clubhouse/altus-06.webp", alt: "Altus clubhouse floor plan, level 1" },
+              { src: "/projects/altus/clubhouse/altus-07.webp", alt: "Altus clubhouse floor plan, level 2" },
+              { src: "/projects/altus/clubhouse/altus-08.webp", alt: "Altus clubhouse floor plan, level 3" },
+              { src: "/projects/altus/clubhouse/altus-09.webp", alt: "Altus clubhouse floor plan, level 4" },
+              { src: "/projects/altus/clubhouse/altus-10.webp", alt: "Altus clubhouse floor plan, level 5" },
+              { src: "/projects/altus/clubhouse/altus-11.webp", alt: "Altus clubhouse floor plan, level 6" },
+              { src: "/projects/altus/clubhouse/altus-12.webp", alt: "Altus clubhouse floor plan, level 7" },
+              { src: "/projects/altus/clubhouse/altus-13.webp", alt: "Altus clubhouse floor plan, level 8" },
+              { src: "/projects/altus/clubhouse/altus-14.webp", alt: "Altus clubhouse floor plan, level 9" },
+            ],
+            text: "Clubhouse",
+          },
+          {
+            plans: [{ src: "/projects/altus/plans/master-plan.webp", alt: "Altus master plan" }],
+            text: "Master plan",
+          },
         ],
         button: { label: "Enquire", href: "tel:+919519781978" },
       },
@@ -274,6 +334,17 @@ export const projects: Project[] = [
           { src: "/projects/treasor/in-kids.webp", alt: "Children’s bedroom with terrazzo walls" },
           { src: "/projects/treasor/club-yoga.webp", alt: "Yoga-meditation centre" },
           { src: "/projects/treasor/in-balcony.webp", alt: "Balcony at dusk" },
+          { src: "/projects/treasor/live/treasor-21.webp", alt: "Treasor" },
+          { src: "/projects/treasor/hl-2.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-projecthighlights-1200x800-copy.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-projecthighlights-1200x800-copy-3.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-projecthighlights-1200x800-copy-2.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-23.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-24.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-25.webp", alt: "Treasor" },
+          { src: "/projects/treasor/hl-1.webp", alt: "Treasor" },
+          { src: "/projects/treasor/towers-dusk.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-29.webp", alt: "Treasor" },
         ],
         text: "Every view is a canvas, and every day, a masterpiece.",
       },
@@ -282,9 +353,33 @@ export const projects: Project[] = [
         heading: ["Find your", "home"],
         intro: "3 BHK homes and 4 BHK duplexes, each with an open living and dining room.", // DRAFT
         slides: [
-          { image: { src: "/projects/treasor/plan-3a.webp", alt: "Floor plans for 3 BHK homes of 1,765 and 2,040 sft" }, text: "3 BHK in three sizes: 1,765, 2,040 and 2,540 sft, each in east and west facing." },
-          { image: { src: "/projects/treasor/plan-3b.webp", alt: "Floor plans for 3 BHK homes of 2,540 and 3,830 sft" }, text: "Flat 09: the largest 3 BHK, 3,830 sft east facing, with a home theatre and a maid room." },
-          { image: { src: "/projects/treasor/plan-d1.webp", alt: "Lower and upper floor plans for the 3,530 sft duplex" }, text: "4 BHK duplexes of 3,530, 4,080 and 5,080 sft: living below, family lounge and home theatre above." },
+          {
+            plans: [
+              { src: "/projects/treasor/plans/3bhk-2040-1765.webp", alt: "Floor plans for 3 BHK homes of 2,040 and 1,765 sft, east and west facing" },
+              { src: "/projects/treasor/plans/3bhk-3830-2540.webp", alt: "Floor plans for 3 BHK homes of 3,830 and 2,540 sft" },
+            ],
+            text: "3 BHK",
+          },
+          {
+            plans: [
+              { src: "/projects/treasor/plans/duplex-3530.webp", alt: "Lower and upper floor plans for the 3,530 sft duplex" },
+              { src: "/projects/treasor/plans/duplex-4080.webp", alt: "Lower and upper floor plans for the 4,080 sft duplex" },
+              { src: "/projects/treasor/plans/duplex-5080.webp", alt: "Lower and upper floor plans for the 5,080 sft duplex" },
+            ],
+            text: "4 BHK Duplex",
+          },
+          {
+            plans: [
+              { src: "/projects/treasor/clubhouse/plan-1.webp", alt: "Treasor clubhouse floor plan, level 1" },
+              { src: "/projects/treasor/clubhouse/plan-2.webp", alt: "Treasor clubhouse floor plan, level 2" },
+              { src: "/projects/treasor/clubhouse/plan-3.webp", alt: "Treasor clubhouse floor plan, level 3" },
+            ],
+            text: "Clubhouse",
+          },
+          {
+            plans: [{ src: "/projects/treasor/plans/master-plan.webp", alt: "Treasor master plan" }],
+            text: "Master plan",
+          },
         ],
         button: { label: "Enquire", href: "tel:+919519781978" },
       },
@@ -373,6 +468,21 @@ export const projects: Project[] = [
           { src: "/projects/floresta/g-avenue.webp", alt: "Villa avenue" },
           { src: "/projects/floresta/am-pool.webp", alt: "Swimming pool" },
           { src: "/projects/floresta/club-lobby.webp", alt: "Clubhouse lobby" },
+          { src: "/projects/floresta/live/banner-floresta-1920x1080.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-projecthighlights-1200x800.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-projecthighlights-1200x800-copy-2.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-projecthighlights-1200x800-copy-3.webp", alt: "Floresta" },
+          { src: "/projects/floresta/g-pergola.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-13.webp", alt: "Floresta" },
+          { src: "/projects/floresta/hl-1.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-16.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-17.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-18.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-19.webp", alt: "Floresta" },
+          { src: "/projects/floresta/g-villa.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-25-1.webp", alt: "Floresta" },
+          { src: "/projects/floresta/hl-2.webp", alt: "Floresta" },
+          { src: "/projects/floresta/live/floresta-27-1.webp", alt: "Floresta" },
         ],
         text: "Thoughtfully crafted for luxury, comfort, and function, set against a backdrop of verdant beauty.",
       },
@@ -381,9 +491,30 @@ export const projects: Project[] = [
         heading: ["Find your", "villa"],
         intro: "Three villa sizes, each over three floors with a lift.", // DRAFT
         slides: [
-          { image: { src: "/projects/floresta/plan-233e.webp", alt: "233 sq. yds east-facing villa floor plans" }, text: "233 sq. yds villa: 3,750 sft east facing or 3,775 sft west facing, with a home theatre on the second floor." },
-          { image: { src: "/projects/floresta/plan-266e.webp", alt: "266 sq. yds east-facing villa floor plans" }, text: "266 sq. yds villa: 4,120 sft east facing or 4,090 sft west facing, with a home theatre, lounge and bar counter." },
-          { image: { src: "/projects/floresta/plan-300e.webp", alt: "300 sq. yds east-facing villa floor plans" }, text: "300 sq. yds villa: 4,605 sft east facing, the largest plan, with a home theatre, study, pantry and sit-out." },
+          {
+            plans: [
+              { src: "/projects/floresta/plans/233-e.webp", alt: "233 sq. yds east-facing villa floor plans" },
+              { src: "/projects/floresta/plans/233-w.webp", alt: "233 sq. yds west-facing villa floor plans" },
+            ],
+            text: "233 sq. yds",
+          },
+          {
+            plans: [
+              { src: "/projects/floresta/plans/266-e.webp", alt: "266 sq. yds east-facing villa floor plans" },
+              { src: "/projects/floresta/plans/266-w.webp", alt: "266 sq. yds west-facing villa floor plans" },
+            ],
+            text: "266 sq. yds",
+          },
+          {
+            plans: [
+              { src: "/projects/floresta/plans/300-e.webp", alt: "300 sq. yds east-facing villa floor plans" },
+            ],
+            text: "300 sq. yds",
+          },
+          {
+            plans: [{ src: "/projects/floresta/plans/master-plan.webp", alt: "Floresta master plan" }],
+            text: "Master plan",
+          },
         ],
         button: { label: "Enquire", href: "tel:+919519781978" },
       },
@@ -399,8 +530,12 @@ export const projects: Project[] = [
     area: "Hyderabad",
     status: "Upcoming",
     tagline: "Villas",
-    card: { src: "/projects/westlyn/hero.webp", alt: "Westlyn villas" },
-    hero: { src: "/projects/westlyn/hero.webp", alt: "Westlyn villas" },
+    card: { src: "/projects/westlyn/live/render-copy.webp", alt: "Westlyn" },
+    hero: { src: "/projects/westlyn/live/render-copy.webp", alt: "Westlyn" },
+    gallery: [
+      { src: "/projects/westlyn/live/render-copy.webp", alt: "Westlyn" },
+      { src: "/projects/westlyn/hero.webp", alt: "Westlyn villas" },
+    ],
     heading: ["Hyderabad’s most", "affluent address"],
     description: "Westlyn is Globus Developers’ next address in Hyderabad. Register your interest to hear first about plans, prices and the launch.", // DRAFT
   },
@@ -411,8 +546,15 @@ export const projects: Project[] = [
     area: "South Hyderabad",
     status: "Upcoming",
     tagline: "Globus Township",
-    card: { src: "/projects/tukkuguda/forest.webp", alt: "Forest canopy in morning mist" },
-    hero: { src: "/projects/tukkuguda/forest.webp", alt: "Forest canopy in morning mist" },
+    card: { src: "/projects/tukkuguda/live/mansion-villas.webp", alt: "Mansion villas at Globus Township, Tukkuguda" },
+    hero: { src: "/projects/tukkuguda/live/mansion-villas.webp", alt: "Mansion villas at Globus Township, Tukkuguda" },
+    gallery: [
+      { src: "/projects/tukkuguda/live/tukkuguda-banner.webp", alt: "Tukkuguda, among the forest" },
+      { src: "/projects/tukkuguda/live/mansion-villas.webp", alt: "Mansion villas" },
+      { src: "/projects/tukkuguda/live/luxury-villas.webp", alt: "Luxury villas" },
+      { src: "/projects/tukkuguda/live/seniorcitizens.webp", alt: "Senior citizens' residences" },
+      { src: "/projects/tukkuguda/live/secondimg.webp", alt: "A hand reaching for a fern" },
+    ],
     heading: ["Hyderabad’s next", "premium address"],
     description:
       "A visionary address rising in Tukkuguda, Globus Township redefines community living with world-class design, seamless connectivity, and the quiet assurance of long-term value. Just minutes from the Rajiv Gandhi International Airport and surrounded by GMR AeroCity, World Trade Center Shamshabad, Pharma City, and Bharat Future City, this is where South Hyderabad’s future takes shape.",

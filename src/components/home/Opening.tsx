@@ -15,13 +15,29 @@ import { gDashes } from "@/components/brand/gDashes";
      (the 3D G hands over to the real logo file here, so the logo is exact);
   3. the whole logo shrinks and flies into its place in the header, which then takes over.
   Scrolling back up plays it in reverse, until the logo has landed: then the section is removed at once and the
-  towers hero is the top of the screen (no empty grey screen scrolling away first). It stays gone when coming back to the homepage from another page, and only
-  plays again after a refresh or in a new tab.
+  towers hero is the top of the screen (no empty grey screen scrolling away first).
+  It plays once per browser tab: after it has been seen (finished, or left for another page) it stays gone,
+  coming back to the homepage, after a refresh too. A new tab plays it again.
   Without WebGL the logo simply sits in the middle and still flies to the header.
 */
 
-// Lives as long as the page does: a refresh or a new tab starts it again.
+// Once per browser tab: remembered in sessionStorage (and in memory, in case storage is blocked).
+// layout.tsx reads the same key before the page is drawn, so the section never flashes.
+const SEEN_KEY = "globus-intro-seen";
 let playedThisVisit = false;
+function markSeen() {
+  playedThisVisit = true;
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {}
+}
+function seen() {
+  try {
+    return playedThisVisit || sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return playedThisVisit;
+  }
+}
 
 // Middle of the G in the logo's own units: the G fills 3.18–103.18 across and 1–101 down of the
 // 300 × 102 logo (the same box as src/app/icon.svg).
@@ -53,11 +69,16 @@ export function Opening() {
 
   useEffect(() => {
     if (gone) return;
+    const root = document.documentElement;
+    // Already seen in this tab: data-intro="done" hides the section with CSS (no WebGL is started).
+    if (seen()) {
+      root.dataset.intro = "done";
+      return;
+    }
     const section = sectionRef.current!;
     const holder = canvasHolderRef.current!;
     const logo = logoRef.current!;
     const hint = hintRef.current!;
-    const root = document.documentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // The header logo stays hidden until our logo lands on it.
@@ -251,7 +272,7 @@ export function Opening() {
       section.style.display = "none";
       lenisRef.current?.scrollTo(y, { immediate: true, force: true });
       window.scrollTo(0, y);
-      playedThisVisit = true;
+      markSeen();
       setGone(true);
     }
 
@@ -264,12 +285,21 @@ export function Opening() {
     });
     visibility.observe(section);
 
+    // Leaving with a full page load (or refreshing) skips React's cleanup, so remember it here too.
+    window.addEventListener("pagehide", markSeen);
+
     return () => {
       visibility.disconnect();
+      window.removeEventListener("pagehide", markSeen);
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
       // Other pages show the header logo straight away.
       root.dataset.intro = "done";
+      // Left for another page: don't play it again. (Checked a moment later, so React's dev-mode
+      // unmount-and-remount on the same page doesn't count.)
+      setTimeout(() => {
+        if (window.location.pathname !== "/") markSeen();
+      }, 500);
       g.children.forEach((child) => (child as THREE.Mesh).geometry.dispose());
       [materials.plum, materials.orange, groundGeometry, groundMaterial].forEach((item) => item.dispose());
       environment?.dispose();
@@ -283,7 +313,7 @@ export function Opening() {
   if (gone) return null;
 
   return (
-    <section ref={sectionRef} aria-label="Globus Developers" className="relative h-[400svh] bg-[#e2e2e2]">
+    <section ref={sectionRef} aria-label="Globus Developers" className="relative h-[400svh] bg-[#e2e2e2] [html[data-intro=done]_&]:hidden">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div ref={canvasHolderRef} aria-hidden="true" className="absolute inset-0" />
         <div ref={hintRef} aria-hidden="true" className="absolute inset-x-0 bottom-5 flex justify-center">

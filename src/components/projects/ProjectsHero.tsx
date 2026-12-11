@@ -17,8 +17,8 @@ export function ProjectsHero() {
     <section ref={sectionRef} data-theme="dark" className="relative h-svh min-h-[560px] bg-black">
       <motion.div style={{ opacity: fade }} className="absolute inset-0 overflow-hidden">
         <ParallaxImage
-          src="/neo/towers-night-road.webp"
-          alt="Neo's twin towers at dusk above the tree-lined road"
+          src="/projects/altus/towers-dusk.webp"
+          alt="Altus towers at dusk above the tree-lined road"
           priority
           sizes="100vw"
           quality={90}

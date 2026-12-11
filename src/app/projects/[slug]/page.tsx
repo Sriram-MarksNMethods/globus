@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { findProject, projects } from "@/content/projects";
 import {
-  Amenities, Highlights, KeyFacts, MoreProjects, Overview, ProjectHero, ProjectLocation,
+  Highlights, KeyFacts, MoreProjects, Overview, ProjectHero, ProjectLocation,
 } from "@/components/project/ProjectSections";
 import { Gallery } from "@/components/project/Gallery";
 import { PlanViewer } from "@/components/project/PlanViewer";
@@ -50,7 +50,6 @@ export default async function ProjectPage({ params }: Props) {
       <Overview project={project} />
       <Highlights project={project} />
       <Gallery content={project.sections.views} />
-      <Amenities project={project} />
       <PlanViewer content={project.sections.homes} />
       <ProjectLocation project={project} />
       <MoreProjects project={project} />

@@ -5,7 +5,7 @@ import { SplitHeading } from "@/components/ui/SplitHeading";
 
 /*
   Short page for a project that hasn't launched yet:
-  full-bleed photo with the headline on its bottom edge, a description, and a register-interest call.
+  full-bleed photo with the headline on its bottom edge, a description, its photos from the live site, and a register-interest call.
 */
 export function UpcomingProjectPage({ project }: { project: UpcomingProject }) {
   return (
@@ -25,6 +25,15 @@ export function UpcomingProjectPage({ project }: { project: UpcomingProject }) {
         <div className="grid grid-cols-1 gap-5 px-5 md:grid-cols-12">
           <p className="text-h2 text-center md:col-span-8 md:col-start-3">{project.description}</p>
         </div>
+        {project.gallery && (
+          <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:grid-cols-2">
+            {project.gallery.map((image) => (
+              <div key={image.src} className="relative aspect-[3/2] overflow-hidden rounded-[5px]">
+                <ParallaxImage src={image.src} alt={image.alt} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
         <SplitHeading parts={["Register", "your interest"]} className="mt-[60px] md:mt-[60px]" />
         <div className="mt-5 flex justify-center gap-5 px-5">
           <Button href="tel:+919519781978" label="Call +91 95 1978 1978" className="w-[217px]" />

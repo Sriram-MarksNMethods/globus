@@ -69,7 +69,7 @@ export type HomesContent = {
   background: Picture;
   heading: string[];
   intro: string;
-  slides: { image: Picture; text: string; photo?: boolean }[]; // photo: true → fill the frame (plans are shown whole)
+  slides: { plans: Picture[]; text: string }[]; // each home type: its floor plans (from the live site), shown one at a time
   button: Link;
 };
 

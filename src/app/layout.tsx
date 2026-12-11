@@ -32,11 +32,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // suppressHydrationWarning on <html>: the script below may add data-intro before React loads.
     <html lang="en" className={onest.variable} suppressHydrationWarning>
       <head>
-        {/* Only the homepage opening (Opening.tsx) flies the logo into the header; every other page
-            shows the header logo straight away, marked before the page is drawn. */}
+        {/* Only the homepage opening (Opening.tsx) flies the logo into the header, once per tab; every other page,
+            and the homepage once the opening has been seen, shows the header logo straight away. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(location.pathname!=="/")document.documentElement.dataset.intro="done";`,
+            __html: `try{if(location.pathname!=="/"||sessionStorage.getItem("globus-intro-seen")==="1")document.documentElement.dataset.intro="done";}catch(e){if(location.pathname!=="/")document.documentElement.dataset.intro="done";}`,
           }}
         />
       </head>

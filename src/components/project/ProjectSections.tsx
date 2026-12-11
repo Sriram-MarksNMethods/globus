@@ -120,33 +120,6 @@ export function Highlights({ project }: Props) {
   );
 }
 
-/* ------------------------------------------------------------------ Amenities */
-/* Black section: headline, a large clubhouse photo with a smaller one and the amenity title beside it. */
-export function Amenities({ project }: Props) {
-  const { crown, people } = project.sections;
-  return (
-    <section data-theme="dark" className="mt-[60px] bg-black pt-5 pb-[60px] text-white md:mt-[60px] md:pb-[100px]">
-      <p className="text-small px-5 text-grey">{people.label}</p>
-      <SplitHeading parts={people.heading} className="mt-3" />
-
-      <div className="mt-[60px] grid grid-cols-1 gap-5 px-5 md:mt-[60px] md:grid-cols-12">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[5px] md:col-span-8">
-          <ParallaxImage src={crown.background.src} alt={crown.background.alt} sizes="(min-width: 1024px) 66vw, 100vw" className="object-cover" />
-        </div>
-        <div className="flex flex-col gap-5 md:col-span-4">
-          <h3 className="text-h2">{crown.title}</h3>
-          <div className="relative aspect-square overflow-hidden rounded-[5px] md:mt-auto">
-            <ParallaxImage src={crown.image.src} alt={crown.image.alt} sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-          </div>
-        </div>
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[5px] md:col-span-12 md:aspect-[1400/560]">
-          <ParallaxImage src={people.image.src} alt={people.image.alt} sizes="100vw" className="object-cover" />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ------------------------------------------------------------------ Location */
 /* Black section: lead text and travel times on the left, the map on the right. */
 export function ProjectLocation({ project }: Props) {
