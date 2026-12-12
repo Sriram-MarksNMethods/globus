@@ -4,7 +4,7 @@ import { EnquiryCard } from "@/components/contact/EnquiryCard";
 
 /*
   The body of the Contact page: office details on the left, the enquiry form on the right.
-  Used on the Contact page and, via ContactSection, above the footer on the other pages.
+  Used on the Contact page only (other pages use ContactSection: map + form).
   `project` pre-picks that project in the form (project pages).
 */
 export function ContactBlock({ project }: { project?: string }) {

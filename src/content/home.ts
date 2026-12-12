@@ -6,7 +6,7 @@
   Copy comes from globusdevelopers.com unless marked DRAFT — confirm DRAFT lines with the client.
 */
 
-import type { FormatContent, IntroContent, PeopleContent } from "./types";
+import type { FormatContent, IntroContent } from "./types";
 
 export const site = {
   project: "Neo",
@@ -51,12 +51,6 @@ export const showcase = {
   corner: "Globus Developers",
   hintDesktop: "Drag or hover a project", // DRAFT
   hintPhone: "Swipe for more", // DRAFT
-};
-
-export const people: PeopleContent = {
-  image: { src: "/projects/altus/am-sky.webp", alt: "A couple on the sky garden at Altus, above the city" },
-  label: "Life at Globus",
-  heading: ["Room to", "breathe, high up"], // DRAFT
 };
 
 export const newsTeaser = {

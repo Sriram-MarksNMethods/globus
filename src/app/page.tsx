@@ -1,9 +1,8 @@
-import { format, intro, people } from "@/content/home";
+import { format, intro } from "@/content/home";
 import { Opening } from "@/components/home/Opening";
 import { Intro } from "@/components/home/Intro";
 import { Format } from "@/components/home/Format";
 import { ProjectStack } from "@/components/home/ProjectStack";
-import { People } from "@/components/home/People";
 import { NewsTeaser } from "@/components/home/NewsTeaser";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/layout/Footer";
@@ -16,7 +15,6 @@ export default function HomePage() {
       <Intro content={intro} />
       <Format content={format} />
       <ProjectStack />
-      <People content={people} />
       <NewsTeaser />
       <ContactSection />
       <Footer />

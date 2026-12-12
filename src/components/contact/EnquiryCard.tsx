@@ -2,7 +2,7 @@ import { contact, PROJECT_NAMES, PURPOSES } from "@/content/company";
 import { Consent, Field, LeadForm, SelectField } from "@/components/forms/LeadForm";
 
 /*
-  The enquiry form card: short intro, then the form. Used by ContactBlock (Contact page and ContactSection).
+  The enquiry form card: short intro, then the form. Used by ContactBlock (Contact page) and ContactSection (other pages).
   `project` pre-picks that project in the dropdown (project pages).
 */
 export function EnquiryCard({ project, className = "" }: { project?: string; className?: string }) {

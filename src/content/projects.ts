@@ -105,7 +105,7 @@ export const projects: Project[] = [
     status: "Ongoing",
     tagline: "3 & 4 BHK Apartments",
     rera: "P02400008439",
-    card: { src: "/projects/altus/in-balcony.webp", alt: "Balcony at Altus with a glass railing over the city" },
+    card: { src: "/projects/altus/renders/towers-night.webp", alt: "Altus towers lit up at night" },
     facts: [
       { value: "2", label: "Blocks" },
       { value: "3 & 4", label: "BHK" },
@@ -126,14 +126,14 @@ export const projects: Project[] = [
         note: ["TG RERA", "P02400008439"],
         button: { label: "See the homes", href: "#plans" },
         images: [
-          { src: "/projects/altus/in-living.webp", alt: "Altus living room with sofa, marble wall and dining beyond" },
-          { src: "/projects/altus/in-balcony.webp", alt: "Altus balcony with glass railing over the city" },
+          { src: "/projects/altus/renders/skybar.webp", alt: "Residents at the Altus sky bar" },
+          { src: "/projects/altus/renders/terrace-garden.webp", alt: "Landscaped terrace garden at Altus" },
         ],
       },
       format: {
         heading: ["The art", "of", "interiors"],
         intro: "Light-filled living and dining, a fitted kitchen and calm bedrooms, finished in warm timber and stone.",
-        image: { src: "/projects/altus/in-dining.webp", alt: "Altus dining area with a table for six" },
+        image: { src: "/projects/altus/renders/club-lounge.webp", alt: "Lounge in the Altus clubhouse" },
         slides: [
           "Two blocks, three home types: 3 BHK, 4 BHK and 4 BHK with a home theatre, from 1,760 to 4,685 sft.",
           "Covering 50,800 sq. ft., the Altus Clubhouse blends elegance and comfort, offering spaces for both socializing and serene retreat.",
@@ -150,7 +150,7 @@ export const projects: Project[] = [
         heading: ["Strategically", "located"],
         label: ["Kondapur,", "Hyderabad"],
         lead: "Located in vibrant Kondapur, Altus offers seamless access to Hyderabad’s business districts, premier schools, healthcare, and retail hubs.",
-        image: { src: "/projects/altus/h2.jpg", alt: "Altus towers above Kondapur" },
+        image: { src: "/projects/altus/renders/towers-aerial.jpg", alt: "Altus towers above Kondapur" },
         button: { label: "Location", href: "#map" },
         text: "Placing every urban convenience within easy reach.",
         times: [
@@ -165,28 +165,22 @@ export const projects: Project[] = [
         mapsUrl: "https://maps.google.com/?q=Hallmark+Altus+Kondapur",
       },
       people: {
-        image: { src: "/projects/altus/am-sky.webp", alt: "A couple on the sky garden above the city" },
+        image: { src: "/projects/altus/renders/skybar.webp", alt: "Residents at the Altus sky bar" },
         label: "Altus by Globus",
         heading: ["Perks, curated", "for all ages"],
       },
       views: {
         lead: "Indulge in the exclusive amenities at Altus, meticulously crafted to elevate your lifestyle and enrich every moment with comfort, luxury, and refinement.",
         images: [
-          { src: "/projects/altus/am-sky.webp", alt: "Sky garden" },
+          { src: "/projects/altus/renders/garden-court.webp", alt: "Garden court" },
+          { src: "/projects/altus/renders/zen-garden.webp", alt: "Zen garden" },
           { src: "/projects/altus/am-theatre.webp", alt: "Rooftop theatre" },
           { src: "/projects/altus/am-cowork.webp", alt: "Co-working space" },
           { src: "/projects/altus/club-pool.webp", alt: "Pool deck beside the towers" },
-          { src: "/projects/altus/in-bedroom.webp", alt: "Bedroom" },
-          { src: "/projects/altus/towers-dusk.webp", alt: "Altus" },
-          { src: "/projects/altus/live/project-highlight-1.webp", alt: "Altus" },
           { src: "/projects/altus/live/altus-projecthighlights-1200x800-copy-3.webp", alt: "Altus" },
           { src: "/projects/altus/live/altus-projecthighlights-1200x800.webp", alt: "Altus" },
-          { src: "/projects/altus/live/altus-gallery-1.webp", alt: "Altus" },
-          { src: "/projects/altus/live/altus-gallery-2.webp", alt: "Altus" },
           { src: "/projects/altus/live/altus-gallery-3.webp", alt: "Altus" },
-          { src: "/projects/altus/live/altus-gallery-4.webp", alt: "Altus" },
           { src: "/projects/altus/live/altus-gallery-5.webp", alt: "Altus" },
-          { src: "/projects/altus/live/altus-clubhouse-9.webp", alt: "Altus, clubhouse" },
           { src: "/projects/altus/live/altus-clubhouse-1.webp", alt: "Altus, clubhouse" },
           { src: "/projects/altus/live/altus-clubhouse-2.webp", alt: "Altus, clubhouse" },
           { src: "/projects/altus/live/altus-clubhouse-4.webp", alt: "Altus, clubhouse" },
@@ -198,7 +192,7 @@ export const projects: Project[] = [
         text: "Sky garden, rooftop theatre, co-working space, biophilic garden, pickle ball, toddlers’ play area, senior citizen area and creche.",
       },
       homes: {
-        background: { src: "/projects/altus/h4.jpg", alt: "Altus towers" },
+        background: { src: "/projects/altus/renders/towers-night-2.webp", alt: "Altus towers at night" },
         heading: ["Find your", "home"],
         intro: "Three home types across Block A and Block B.", // DRAFT
         slides: [
@@ -261,7 +255,7 @@ export const projects: Project[] = [
     status: "Ongoing",
     tagline: "3 & 4 BHK Apartments",
     rera: "P02400003226",
-    card: { src: "/projects/treasor/in-balcony.webp", alt: "A couple on a balcony at Treasor at dusk" },
+    card: { src: "/projects/treasor/live/treasor-21.webp", alt: "Treasor towers at sunset" },
     facts: [
       { value: "G+29", label: "Floors" },
       { value: "20", label: "Acres" },
@@ -283,23 +277,23 @@ export const projects: Project[] = [
         note: ["TG RERA", "P02400003226"],
         button: { label: "See the homes", href: "#plans" },
         images: [
-          { src: "/projects/treasor/in-living.webp", alt: "Living room with white sofas and a forest mural" },
-          { src: "/projects/treasor/in-balcony.webp", alt: "Couple on a balcony at dusk above the city" },
+          { src: "/projects/treasor/live/treasor-24.webp", alt: "Treasor tower above the lake at sunset" },
+          { src: "/projects/treasor/live/treasor-25.webp", alt: "Landscaped courtyard between the Treasor towers" },
         ],
       },
       format: {
         heading: ["A glimpse", "of Treasor", "living"],
         intro: "Open your windows to panoramic views that blend the charm of the past with the promise of the present: lush greens, shimmering waters, and the timeless legacy of the land.",
-        image: { src: "/projects/treasor/in-dining.webp", alt: "Lounge with a curved sofa beside the dining area" },
+        image: { src: "/projects/treasor/hl-2.webp", alt: "Water garden at Treasor lit up at dusk" },
         slides: [
           "Indulge in everyday grandeur. Step into a world where the grace of the past meets the elegance of the present.",
           "Where play meets the horizon. Let vibrant greens bring life to your view, and watch your little ones explore, right from your balcony.",
         ],
       },
       crown: {
-        background: { src: "/projects/treasor/club-lounge.webp", alt: "Clubhouse lounge with art and sculpture" },
+        background: { src: "/projects/treasor/live/treasor-29.webp", alt: "Treasor entrance" },
         title: "Amenities that define indulgence",
-        image: { src: "/projects/treasor/club-yoga.webp", alt: "Yoga studio with mats and a green wall" },
+        image: { src: "/projects/treasor/live/treasor-second-section.webp", alt: "Landscaped lawn at Treasor" },
         button: { label: "See the homes", href: "#plans" },
       },
       location: {
@@ -307,7 +301,7 @@ export const projects: Project[] = [
         heading: ["A coveted", "address"],
         label: ["Kokapet,", "Hyderabad"],
         lead: "A coveted address in the heart of progress, minutes from Gachibowli, HITEC City and Wipro Circle.",
-        image: { src: "/projects/treasor/hl-2.webp", alt: "Treasor towers" },
+        image: { src: "/projects/treasor/live/treasor-23.webp", alt: "Aerial view of Kokapet with Treasor and the lake" },
         button: { label: "Location", href: "#map" },
         text: "Sunsets drape the skyline in gold while tranquil waters mirror the sky.",
         times: [
@@ -329,11 +323,7 @@ export const projects: Project[] = [
       views: {
         lead: "Thirteen amenities, from a gymnasium, library and yoga-meditation centre to a spa, preview theatre, guest rooms and a swimming pool.",
         images: [
-          { src: "/projects/treasor/club-gym.webp", alt: "Gymnasium" },
           { src: "/projects/treasor/am-pool.webp", alt: "Swimming pool" },
-          { src: "/projects/treasor/in-kids.webp", alt: "Children’s bedroom with terrazzo walls" },
-          { src: "/projects/treasor/club-yoga.webp", alt: "Yoga-meditation centre" },
-          { src: "/projects/treasor/in-balcony.webp", alt: "Balcony at dusk" },
           { src: "/projects/treasor/live/treasor-21.webp", alt: "Treasor" },
           { src: "/projects/treasor/hl-2.webp", alt: "Treasor" },
           { src: "/projects/treasor/live/treasor-projecthighlights-1200x800-copy.webp", alt: "Treasor" },
@@ -345,6 +335,7 @@ export const projects: Project[] = [
           { src: "/projects/treasor/hl-1.webp", alt: "Treasor" },
           { src: "/projects/treasor/towers-dusk.webp", alt: "Treasor" },
           { src: "/projects/treasor/live/treasor-29.webp", alt: "Treasor" },
+          { src: "/projects/treasor/live/treasor-second-section.webp", alt: "Treasor" },
         ],
         text: "Every view is a canvas, and every day, a masterpiece.",
       },

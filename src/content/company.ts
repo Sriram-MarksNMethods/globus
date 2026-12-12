@@ -15,6 +15,10 @@ export const office = {
   ],
   email: "info@globusdevelopers.com",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=Globus+Developers+Puppalguda",
+  /* Office map: Google's own embed of the "Globus Developers" place (satellite), and the same place in Google Maps */
+  mapEmbed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1034.7964473469342!2d78.35242132848676!3d17.408931778637196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb95000034e7c3%3A0xfaf02e7fcae5e83d!2sGlobus%20Developers!5e1!3m2!1sen!2sus!4v1797043898645!5m2!1sen!2sus",
+  mapPlaceUrl: "https://maps.google.com/?cid=18082003630292330557",
 };
 
 // ---------------------------------------------------------------- Contact
