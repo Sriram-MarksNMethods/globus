@@ -61,6 +61,12 @@ export function Footer() {
           <img src="/brand/globus-logo-light.svg" alt="Globus Developers" className="h-[70px] w-auto md:h-[110px]" />
         </Link>
         <p className="text-small text-grey md:mb-[12px]">{footer.copyright}</p>
+        <p className="text-small text-grey md:mb-[12px]">
+          Designed and developed by{" "}
+          <a href="https://www.marksandmethods.com/" target="_blank" rel="noopener" className="text-white underline underline-offset-2 hover:text-grey">
+            Marks and Methods
+          </a>
+        </p>
         <Link href="/privacy-policy" className="text-small text-grey hover:text-white md:mb-[12px]">
           Privacy policy
         </Link>
